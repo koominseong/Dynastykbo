@@ -2334,48 +2334,165 @@ FA_COMPENSATION = {
     "C": {"cash_rate": 1.5, "protected": None, "cash_only_rate": 1.5},
 }
 
-def fa_compensation_preview(game, player, club, exclude_ids=()):
-    """club이 이 FA를 영입할 때 원소속 구단에 내줘야 하는 보상. 원소속 구단이 다시 계약하면 보상이 없다."""
-    grade = player.get("fa_grade"); orig = player.get("previous_team")
-    if grade not in FA_COMPENSATION or not orig or orig == club or orig not in game.get("rosters", {}):
-        return None
+def fa_comp_rule(game, grade):
+    """등급별 보상 규정(R-15·R-23 반영). 보상이 없으면 None."""
+    if grade not in FA_COMPENSATION: return None
+    if grade == "C" and rule_is_active(game, "R-23"): return None          # R-23: C등급 보상 폐지
     rule = dict(FA_COMPENSATION[grade])
-    if grade == "C" and rule_is_active(game, "R-23"):
-        return None                                       # R-23: C등급 보상 폐지
-    if rule_is_active(game, "R-15"):                      # R-15: 보호 선수 범위 +5, 보상금 비율 하향
+    if rule_is_active(game, "R-15"):                                         # R-15: 보호 선수 +5, 보상금 비율 하향
         if rule.get("protected"): rule["protected"] += 5
         rule["cash_rate"] *= 0.75; rule["cash_only_rate"] *= 0.75
-    base = int(player.get("pre_fa_salary", player.get("salary", 0)))
-    pick = None
-    if rule["protected"] and len(game["rosters"][orig]) < roster_total_limit(game):
-        # 보호 명단: 영입 구단이 거래 가치 상위 N명을 자동 보호한다. 외국인, 이번에 영입한 FA, 올해 지명한 신인은 보상 대상에서 빠진다.
-        candidates = [p for p in game["rosters"][club] if not p.get("is_foreign") and p.get("id") not in exclude_ids
-                      and p.get("id") != player.get("id") and p.get("draft_season") != game.get("season")
-                      and p.get("fa_signed_season") != game.get("season")]
-        ranked = sorted(candidates, key=lambda p: trade_value(game, p, club), reverse=True)
-        unprotected = ranked[rule["protected"]:]
-        if unprotected:
-            pick = max(unprotected, key=lambda p: trade_value(game, p, orig))
-    cash = int(base * (rule["cash_rate"] if pick else rule["cash_only_rate"]))
-    return {"grade": grade, "to": orig, "cash": cash, "player": pick, "protected": rule["protected"]}
+    return rule
 
-def apply_fa_compensation(game, player, club):
-    comp = fa_compensation_preview(game, player, club)
-    if not comp:
+def fa_comp_eligible(game, club, fa_id=None):
+    """보상 선수로 지명될 수 있는 선수: 외국인, 이번 시장에서 영입한 FA, 올해 지명 신인, 해당 FA 본인은 자동 제외(KBO 보호 명단 자동 제외 규정 근사)."""
+    return [p for p in game["rosters"].get(club, []) if not p.get("is_foreign") and p.get("id") != fa_id
+            and p.get("draft_season") != game.get("season") and p.get("fa_signed_season") != game.get("season")]
+
+def fa_compensation_preview(game, player, club, exclude_ids=()):
+    """club이 이 FA를 영입할 때의 보상 '조건'만 계산한다. 어떤 선수가 보상 선수가 될지는 계약 확정 뒤 보호 명단을 보고 정한다.
+    cash는 지급 능력 확인용으로 더 큰 쪽(보상금만 줄 때 금액)을 쓴다."""
+    grade = player.get("fa_grade"); orig = player.get("previous_team")
+    if not orig or orig == club or orig not in game.get("rosters", {}):
         return None
-    orig = comp["to"]
-    record_transaction(game, club, "FA 보상금", -comp["cash"], f"{player['name']} ({comp['grade']}등급) 영입 보상 → {orig}", None, "계약 보상")
-    record_transaction(game, orig, "FA 보상금 수령", comp["cash"], f"{player['name']} 이적 보상 ← {club}", None, "FA 보상")
-    text = f"FA 보상: {club} → {orig} · 보상금 {comp['cash']:,}만원"
-    pick = comp["player"]
+    rule = fa_comp_rule(game, grade)
+    if not rule: return None
+    base = int(player.get("pre_fa_salary", player.get("salary", 0)))
+    with_player = int(base * rule["cash_rate"]) if rule.get("protected") else None
+    cash_only = int(base * rule["cash_only_rate"])
+    return {"grade": grade, "to": orig, "protected": rule.get("protected"), "cash": cash_only, "cash_with_player": with_player, "cash_only": cash_only, "player": None, "base": base}
+
+def fa_ai_protect(game, club, n, fa_id=None):
+    """AI 구단의 보호 명단: 자기 구단 기준 거래 가치 상위 n명."""
+    ranked = sorted(fa_comp_eligible(game, club, fa_id), key=lambda p: trade_value(game, p, club), reverse=True)
+    return [p["id"] for p in ranked[:n]]
+
+def fa_comp_settle(game, entry, pick=None):
+    """보상 확정: 보상 선수(있으면 연봉의 cash_rate) 또는 보상금만(cash_only_rate) 지급."""
+    club, orig = entry["club"], entry["to"]
+    cash = entry["cash_with_player"] if pick else entry["cash_only"]
+    record_transaction(game, club, "FA 보상금", -cash, f"{entry['fa_name']} ({entry['grade']}등급) 영입 보상 → {orig}", None, "계약 보상")
+    record_transaction(game, orig, "FA 보상금 수령", cash, f"{entry['fa_name']} 이적 보상 ← {club}", None, "FA 보상")
+    text = f"FA 보상 확정: {club} → {orig} · {entry['fa_name']}({entry['grade']}등급) · 보상금 {cash:,}만원"
     if pick:
+        if orig != game.get("team") and len(game["rosters"][orig]) >= roster_total_limit(game):
+            spare = ai_trade_spares(game, orig)[0]          # AI 원소속 구단: 정원이 차 있으면 퓨처스 1명을 방출해 자리를 만든다
+            game["rosters"][orig].remove(spare); send_to_waiver_pool(game, spare, orig, "FA 보상 선수 영입을 위한 정리")
+            text += f" ({orig}는 자리를 만들려고 {spare['name']} 선수를 방출)"
         game["rosters"][club].remove(pick); game["rosters"][orig].append(pick); pick["team"] = orig
+        pick["status"] = "퓨처스" if int(pick.get("ovr", 50)) < 62 else pick.get("status", "퓨처스")
         recalc_payroll(game, club); recalc_payroll(game, orig)
         enforce_active_limit(game, orig, announce=(orig == game.get("team")))
         game.setdefault("transfer_log", []).append({"season": game["season"], "week": game.get("week", 0), "from": club, "to": orig, "out": [pick["id"]], "in": [], "kind": "FA 보상 선수"})
-        text += f" · 보상 선수 {pick['name']}({pick['position']}, OVR {pick['ovr']})"
+        text += f" + 보상 선수 {pick['name']}({pick['position']}, {pick.get('age')}세, OVR {pick['ovr']})"
+    else:
+        text += " (보상 선수 없이 보상금만)"
+    entry["result"] = text
     game.setdefault("reports", []).insert(0, text)
+    game.setdefault("fa_comp_history", []).insert(0, {"season": game["season"], **{k: entry[k] for k in ("fa_name", "grade", "club", "to")}, "result": text})
+    return text
+
+def fa_ai_pick(game, orig, club, candidates):
+    """AI 원소속 구단의 선택: 쓸 만한 선수(거래 가치 52 이상)가 있으면 그 선수, 없으면 보상금만."""
+    if not candidates: return None
+    best = max(candidates, key=lambda p: trade_value(game, p, orig))
+    if trade_value(game, best, orig) < 52: return None
+    if len(game["rosters"][orig]) >= roster_total_limit(game) and not ai_trade_spares(game, orig):
+        return None          # 정원이 차 있고 방출할 퓨처스 선수도 없으면 보상금만
+    return best
+
+def apply_fa_compensation(game, player, club):
+    """FA 계약 확정 시 호출. 보상 선수가 걸린 A·B등급에서 사용자 구단이 끼면 보호 명단/지명 절차를 남겨 두고,
+    AI 구단끼리는 바로 처리한다. C등급(보상금만)은 바로 처리한다."""
+    comp = fa_compensation_preview(game, player, club)
+    if not comp: return None
+    user = game.get("team"); orig = comp["to"]
+    entry = {"id": uuid.uuid4().hex[:10], "fa_id": player["id"], "fa_name": player["name"], "grade": comp["grade"], "club": club, "to": orig,
+             "protected_n": comp["protected"], "cash_with_player": comp["cash_with_player"], "cash_only": comp["cash_only"], "season": game["season"]}
+    if not comp["protected"]:
+        fa_comp_settle(game, entry, None); return comp
+    if club == user:
+        entry["type"] = "protect"            # 우리가 영입: 보호 명단 제출 → 원소속 AI 구단이 지명
+        game.setdefault("fa_comp_pending", []).append(entry)
+        game.setdefault("reports", []).insert(0, f"FA 보상 절차: {player['name']}({comp['grade']}등급) 영입에 따라 보호 선수 {comp['protected']}명 명단을 제출하세요. {orig}가 명단 밖에서 1명을 지명하거나 보상금만 받습니다.")
+        return comp
+    protected = fa_ai_protect(game, club, comp["protected"], player["id"])
+    if orig == user:
+        entry["type"] = "choose"             # 우리 FA를 AI가 영입: AI 보호 명단 → 우리가 1명 지명 또는 보상금만
+        entry["ai_protected"] = protected
+        game.setdefault("fa_comp_pending", []).append(entry)
+        game.setdefault("reports", []).insert(0, f"FA 보상 절차: {club}가 {player['name']}을(를) 영입했습니다. {club}의 보호 선수 {comp['protected']}명 명단이 나왔습니다. 보상 선수 1명을 지명하거나 보상금만 받으세요.")
+        return comp
+    candidates = [p for p in fa_comp_eligible(game, club, player["id"]) if p["id"] not in protected]
+    fa_comp_settle(game, entry, fa_ai_pick(game, orig, club, candidates))
     return comp
+
+def fa_comp_pending(game):
+    return [e for e in game.get("fa_comp_pending", []) if not e.get("result")]
+
+def fa_comp_finish_check(game):
+    """FA 시장이 끝났고 보상 절차도 모두 끝났으면 시즌 후 진행의 FA 단계를 마친다."""
+    if game.get("phase") == "스토브리그 종료" and not fa_comp_pending(game) and offseason_step_key(game) == "fa":
+        signed = sum(1 for o in game.get("fa_offers", []) if o.get("result") in ("수락", "선수 수락") and o.get("season") == game["season"])
+        offseason_complete(game, "fa", f"FA 계약 {signed}건 · 미계약 {len(game.get('free_agents', []))}명")
+
+@app.route("/contracts/fa-comp/<entry_id>/protect", methods=["POST"])
+def fa_comp_protect(entry_id):
+    """우리 구단이 다른 구단 FA를 영입: 보호 명단 제출 → 원소속 구단이 명단 밖 1명 지명(또는 보상금만)."""
+    game = require_game()
+    if not game: return redirect(url_for("start_game"))
+    entry = next((e for e in fa_comp_pending(game) if e["id"] == entry_id and e["type"] == "protect"), None)
+    if not entry:
+        flash("처리할 보상 절차가 없습니다.", "error"); return redirect(url_for("contracts_page"))
+    eligible = fa_comp_eligible(game, entry["club"], entry["fa_id"])
+    ids = {p["id"] for p in eligible}
+    chosen = [x for x in dict.fromkeys(request.form.getlist("protect_ids")) if x in ids]
+    if len(chosen) > entry["protected_n"]:
+        flash(f"보호 선수는 최대 {entry['protected_n']}명까지 지정할 수 있습니다. 지금 {len(chosen)}명을 골랐습니다.", "error"); return redirect(url_for("contracts_page"))
+    cash = entry["cash_only"]
+    if int(game["finances"][entry["club"]].get("cash", 0)) < cash:
+        flash(f"보상금 최대 {cash:,}만원을 지급할 현금이 부족합니다.", "error"); return redirect(url_for("contracts_page"))
+    candidates = [p for p in eligible if p["id"] not in set(chosen)]
+    text = fa_comp_settle(game, entry, fa_ai_pick(game, entry["to"], entry["club"], candidates))
+    fa_comp_finish_check(game)
+    save_game(game); flash(text, "success")
+    return redirect(url_for("contracts_page"))
+
+@app.route("/contracts/fa-comp/<entry_id>/choose", methods=["POST"])
+def fa_comp_choose(entry_id):
+    """우리 FA를 다른 구단이 영입: 그 구단 보호 명단 밖에서 1명 지명하거나 보상금만 받는다."""
+    game = require_game()
+    if not game: return redirect(url_for("start_game"))
+    entry = next((e for e in fa_comp_pending(game) if e["id"] == entry_id and e["type"] == "choose"), None)
+    if not entry:
+        flash("처리할 보상 절차가 없습니다.", "error"); return redirect(url_for("contracts_page"))
+    pick = None
+    if request.form.get("cash_only") != "1":
+        pid = request.form.get("pick_id", "")
+        pool = [p for p in fa_comp_eligible(game, entry["club"], entry["fa_id"]) if p["id"] not in set(entry.get("ai_protected", []))]
+        pick = next((p for p in pool if p["id"] == pid), None)
+        if not pick:
+            flash("보호 명단 밖의 선수를 선택하거나 '보상금만 받기'를 고르세요.", "error"); return redirect(url_for("contracts_page"))
+        if len(game["rosters"][game["team"]]) >= roster_total_limit(game):
+            flash(f"우리 소속선수 정원({roster_total_limit(game)}명)이 차 있어 보상 선수를 받을 수 없습니다. 선수를 정리하거나 보상금만 받으세요.", "error"); return redirect(url_for("contracts_page"))
+    text = fa_comp_settle(game, entry, pick)
+    fa_comp_finish_check(game)
+    save_game(game); flash(text, "success")
+    return redirect(url_for("contracts_page"))
+
+def fa_comp_view(game):
+    """화면용 보상 절차 목록."""
+    out = []
+    for e in fa_comp_pending(game):
+        if e["type"] == "protect":
+            eligible = sorted(fa_comp_eligible(game, e["club"], e["fa_id"]), key=lambda p: trade_value(game, p, e["club"]), reverse=True)
+            default = {p["id"] for p in eligible[:e["protected_n"]]}
+            out.append({"e": e, "players": [{"p": p, "checked": p["id"] in default, "value": trade_value(game, p, e["club"])} for p in eligible]})
+        else:
+            prot = set(e.get("ai_protected", []))
+            pool = sorted([p for p in fa_comp_eligible(game, e["club"], e["fa_id"]) if p["id"] not in prot], key=lambda p: -int(p.get("ovr", 0)))
+            out.append({"e": e, "players": [{"p": p, "value": trade_value(game, p, game["team"])} for p in pool]})
+    return out
 
 def fa_player_preference(player):
     """FA 선수 성향(돈·우승·역할·충성)은 시장 진입 시 한 번만 생성한다. 협상 횟수 제한도 함께 둔다."""
@@ -2750,17 +2867,17 @@ def fa_scout_report(game, p, team, comp=None):
     else:
         lean = "성향 정보 없음"
     injuries = len(p.get("injury_history", []))
-    cost = "원소속 재계약이라 보상이 없습니다." if p.get("previous_team") == team else (f"{comp['grade']}등급 보상: 보상금 {comp['cash']:,}만원" + (f"과 보상 선수 {comp['player']}" if comp.get("player") else "") + "을 내줘야 합니다." if comp else "보상이 없습니다.")
+    cost = "원소속 재계약이라 보상이 없습니다." if p.get("previous_team") == team else ((f"{comp['grade']}등급 보상: 계약 확정 뒤 보호 선수 {comp['protected']}명 명단을 내고, 원소속 구단이 명단 밖 1명 + 보상금 {comp['cash_with_player']:,}만원 또는 보상금만 {comp['cash_only']:,}만원을 받습니다." if comp.get("protected") else f"{comp['grade']}등급 보상: 보상금 {comp['cash_only']:,}만원") if comp else "보상이 없습니다.")
     base, _ = position_baseline(game, team, p.get("position"))
     gain = (ovr - base) if base is not None else 8
-    score = gain * 2 - max(0, ratio - 1.0) * 20 - max(0, age - 31) * 2 - injuries - (6 if comp and comp.get("player") else 0)
+    score = gain * 2 - max(0, ratio - 1.0) * 20 - max(0, age - 31) * 2 - injuries - (5 if comp and comp.get("protected") else 0)
     verdict = "영입 추천" if score >= 8 else "조건이 맞으면 영입" if score >= 0 else "영입 비추천"
     reason = []
     if gain > 0: reason.append(f"해당 자리 전력이 {gain} 오름")
     else: reason.append("주전 자리 전력 상승 없음")
     if ratio >= 1.1: reason.append("몸값이 기준보다 높음")
     if age >= 32: reason.append("계약 기간 중 능력 하락 예상")
-    if comp and comp.get("player"): reason.append("보상 선수 유출")
+    if comp and comp.get("protected"): reason.append("보상 선수 유출 가능")
     return {"verdict": verdict, "reason": ", ".join(reason), "lines": [
         ("올해 기록", record), ("강점", strong), ("약점", weak), ("나이와 전망", outlook), ("몸값", price),
         ("권장 계약 기간", years), ("우리 팀과 비교", compare_line(game, team, p.get("position"), ovr)),
@@ -2779,7 +2896,7 @@ def contracts_page():
         comp=fa_compensation_preview(game, p, team)
         if comp:
             comp_preview[p["id"]]={"grade":comp["grade"],"to":comp["to"],"cash":comp["cash"],"protected":comp["protected"],
-                                   "player":(f"{comp['player']['name']} ({comp['player']['position']}, OVR {comp['player']['ovr']})" if comp["player"] else None)}
+                                   "cash_with_player":comp["cash_with_player"],"cash_only":comp["cash_only"]}
     released=sorted(waiver_pool(game), key=lambda p:int(p.get("ovr",0)), reverse=True)
     fa_reports={p["id"]: fa_scout_report(game, p, team, comp_preview.get(p["id"])) for p in game["free_agents"]}
     fa_board={}
@@ -2800,7 +2917,7 @@ def contracts_page():
         season_over=regular_season_complete(game),cap=cap,cap_now=cap_now,future_burden=future_burden,roster_total=roster_total_limit(game),fa_requirement=fa_service_requirement(game),
         comp_preview=comp_preview,released=released,exclusive=fa_exclusive_period(game),fa_round=r,fa_rounds=FA_ROUNDS,min_salary_now=min_salary(game),fa_rules=FA_COMPENSATION,
         fa_reports=fa_reports,outlook=outlook,fa_board=fa_board,accept_score=FA_ACCEPT_SCORE,accept_last=FA_ACCEPT_SCORE_LAST,exclusive_accept=FA_EXCLUSIVE_ACCEPT,
-        fa_cap=fa_salary_cap(game), extensions=extensions, step=offseason_step_key(game), roles=FA_OFFER_ROLES, reacquire=FA_REACQUIRE_SEASONS)
+        fa_cap=fa_salary_cap(game), extensions=extensions, comp_items=fa_comp_view(game), comp_history=[h for h in game.get("fa_comp_history", []) if h.get("season") == game["season"]], step=offseason_step_key(game), roles=FA_OFFER_ROLES, reacquire=FA_REACQUIRE_SEASONS)
 
 def fa_negotiation_limit(player):
     """우리 구단이 한 FA에게 보낼 수 있는 제안 수. 첫 제안 1회 + 선수 인내심(2~4)만큼 수정."""
@@ -2946,10 +3063,13 @@ def close_fa_round():
         signed = sum(1 for o in game.get("fa_offers", []) if o.get("result") in ("수락", "선수 수락") and o.get("season") == game["season"])
         for o in game.get("fa_offers", []):
             if o.get("result") == "검토 중": o["result"] = "마감 종료"
-        offseason_complete(game, "fa", f"FA 계약 {signed}건 · 미계약 {len(game['free_agents'])}명")
+        fa_comp_finish_check(game)
         game["reports"].insert(0, "FA 시장 종료: 미계약 선수는 다음 시즌 개막 전에 원소속 복귀 또는 은퇴 처리됩니다.")
-        flash("FA 시장을 마쳤습니다. 다음은 규정 심의입니다.", "success")
         save_game(game)
+        if fa_comp_pending(game):
+            flash("FA 시장을 마쳤습니다. 남은 FA 보상 절차(보호 명단 제출·보상 선수 지명)를 마치면 규정 심의로 넘어갑니다.", "info")
+            return redirect(url_for("contracts_page"))
+        flash("FA 시장을 마쳤습니다. 다음은 규정 심의입니다.", "success")
         return redirect(url_for("offseason_hub"))
     save_game(game)
     return redirect(url_for("contracts_page"))
