@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시즌 후 진행 · Dynasty</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>{% include '_nav.html' %}<main class="container">
+<section class="page-head"><p class="eyebrow">OFFSEASON</p><h1>{{ game.season }}시즌 후 진행</h1><p class="muted">시즌이 끝나면 아래 순서대로 한 단계씩 진행합니다. 각 단계의 할 일을 마치면 다음 단계가 열립니다.</p></section>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% if not st %}<section class="panel"><p class="muted">지금은 정규시즌입니다. 정규시즌 {{ game.season }}시즌 일정을 모두 마치면 시즌 후 진행이 시작됩니다.</p></section>
+{% else %}<section class="panel"><ol class="step-list">{% for key, label, endpoint, desc in steps %}{% set i = loop.index0 %}<li class="step {{ 'done' if i < st.step else ('current' if i == st.step else 'todo') }}">
+<div class="step-no">{{ '✓' if i < st.step else loop.index }}</div><div class="step-body"><strong>{{ label }}</strong><p class="muted tiny">{{ desc }}</p>{% if st.done.get(key) %}<p class="tiny">{{ st.done[key] }}</p>{% endif %}
+{% if i == st.step %}<div class="inline-actions">{% if key == 'next' %}<form method="post" action="{{ url_for('start_next_season') }}"><button class="button primary">{{ game.season + 1 }}시즌 시작</button></form>
+{% elif key == 'rules' %}<a class="button primary" href="{{ url_for('rules_page') }}">규정 심의 화면으로</a><form method="post" action="{{ url_for('offseason_skip_rules') }}"><button class="button secondary">심의 없이 넘어가기</button></form>
+{% else %}<a class="button primary" href="{{ url_for(endpoint) }}">{{ label }} 진행하기</a>{% endif %}</div>{% endif %}</div></li>{% endfor %}</ol></section>{% endif %}
+</main></body></html>

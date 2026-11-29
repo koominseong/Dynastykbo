@@ -102,7 +102,17 @@ RULES = [
     {"id":"R-15","name":"FA 등급 및 보상 규정 변경","category":"FA·계약","change":"FA 등급 산정 또는 원소속 구단 보상 기준 중 하나를 변경한다. 기본 후보는 보호 선수 범위 또는 보상금 기준 조정.","trigger":"FA 시장 과열 또는 보상 부담 논쟁.","prob":45,"effective":"통과 다음 FA 시장부터.","transition":"이미 협상이 시작된 FA 계약에는 소급 적용하지 않는다.","impact":"FA 영입 비용, 보호 선수 전략, 선수 이동 가능성 변화.","implementation":"등급 산식과 보상 테이블을 규정 버전별로 보관한다."},
     {"id":"R-16","name":"샐러리캡 상한·초과 제재 변경","category":"재정·샐러리캡","change":"샐러리캡 상한을 5% 인상·인하하거나 초과 제재를 한 단계 강화·완화한다. 한 번에 하나만 변경한다.","trigger":"고액 연봉 지출 집중, 재정 격차 또는 제도의 실효성 문제.","prob":50,"effective":"통과 다음 시즌부터.","transition":"기존 다년 계약은 유지하고 새 규정 시행 시점에 제재 적용.","impact":"FA·고액 선수 영입, 연봉 협상과 장기 예산에 영향.","implementation":"상한, 산입 대상, 제재 단계를 분리해 버전 관리한다."},
     {"id":"R-17","name":"최저 연봉 인상","category":"선수 보수","change":"선수 최저 연봉을 기존 기준에서 10% 인상한다.","trigger":"선수 처우 개선 요구 또는 리그 수익 증가.","prob":60,"effective":"통과 다음 시즌부터.","transition":"기존 계약이 새 최저 기준보다 낮으면 시행 시즌부터 기준액까지 보정한다.","impact":"저연봉 선수 소득 증가, 선수단 규모가 큰 구단의 인건비 부담 증가.","implementation":"최저 기준과 계약 연도, 보정 비용을 재정 계산에 반영한다."},
-    {"id":"R-18","name":"저연봉 선수 기용 인센티브","category":"경쟁 균형·선수 기용","change":"저연봉 선수 또는 신인이 출전 기준을 충족하면 구단에 육성 보너스 또는 리그 지원금을 지급한다. 감독에게 출전을 강제하지 않는다.","trigger":"신인 출전 비중 감소 또는 고액 연봉자 중심 기용.","prob":35,"effective":"통과 다음 시즌부터.","transition":"대상과 출전 기준을 시즌 시작 전에 공지하며 단순 등록만으로 보상하지 않는다.","impact":"신인 육성 유인 증가. 기준 맞추기용 형식적 출전 위험.","implementation":"연봉 구간, 신인 자격, 출전 기준, 보상 상한과 지급 주체를 정의한다."}
+    {"id":"R-18","name":"저연봉 선수 기용 인센티브","category":"경쟁 균형·선수 기용","change":"저연봉 선수 또는 신인이 출전 기준을 충족하면 구단에 육성 보너스 또는 리그 지원금을 지급한다. 감독에게 출전을 강제하지 않는다.","trigger":"신인 출전 비중 감소 또는 고액 연봉자 중심 기용.","prob":35,"effective":"통과 다음 시즌부터.","transition":"대상과 출전 기준을 시즌 시작 전에 공지하며 단순 등록만으로 보상하지 않는다.","impact":"신인 육성 유인 증가. 기준 맞추기용 형식적 출전 위험.","implementation":"연봉 구간, 신인 자격, 출전 기준, 보상 상한과 지급 주체를 정의한다."},
+    {"id":"R-19","name":"트레이드 마감일 도입","category":"선수 이동","change":"정규시즌 트레이드는 7월 31일까지만 할 수 있다. 시즌이 끝난 뒤(포스트시즌 종료 이후)에는 다시 허용한다.","trigger":"시즌 막판 전력 몰아주기 논란.","prob":55,"effective":"통과 다음 시즌부터.","transition":"마감 전에 합의된 거래는 유효하다.","impact":"후반기 전력 보강이 막혀 시즌 중반의 판단이 중요해진다.","implementation":"트레이드 제안·수락 시 경기 날짜를 확인한다."},
+    {"id":"R-20","name":"외국인 선수 보유 한도 확대","category":"외국인 선수","change":"일반 외국인 선수 보유 한도를 3명에서 4명으로 늘린다.","trigger":"외국인 선수 부상 공백 장기화, 리그 경쟁력 강화 요구.","prob":40,"effective":"통과 다음 시즌부터.","transition":"기존 계약은 유지한다. 합계 금액 상한은 그대로다.","impact":"외국인 스카우팅이 좋은 구단에 유리하고 국내 선수 출전 기회는 줄어든다.","implementation":"외국인 보유 한도 계산에 +1."},
+    {"id":"R-21","name":"자동 투구 판정 시스템(ABS) 확대","category":"경기 규칙","change":"스트라이크·볼 판정을 자동 판정 시스템으로 하고 존을 조정한다.","trigger":"판정 논란 반복.","prob":60,"effective":"통과 다음 시즌부터.","transition":"시범경기 기간 적응 후 정규시즌 적용.","impact":"볼넷이 약 12% 줄고 삼진이 약 6% 늘어 투수에게 유리해진다.","implementation":"경기 시뮬레이션의 볼넷·삼진 확률 보정."},
+    {"id":"R-22","name":"신인 계약금 상한","category":"신인 드래프트","change":"1라운드 신인 계약금 상한을 2억원(게임 금액 2억)으로 낮추고 라운드별 상한도 20% 줄인다.","trigger":"신인 계약금 과열, 구단 재정 부담.","prob":45,"effective":"통과 다음 드래프트부터.","transition":"이미 지명된 선수의 계약은 유지한다.","impact":"드래프트 비용이 줄어든다.","implementation":"지명 계약금 계산에 상한 적용."},
+    {"id":"R-23","name":"C등급 FA 보상 폐지","category":"FA·계약","change":"C등급 FA를 영입할 때 원소속 구단에 주던 보상금을 없앤다.","trigger":"베테랑 FA 미계약 증가.","prob":50,"effective":"통과 다음 FA 시장부터.","transition":"이미 계약한 FA에는 소급하지 않는다.","impact":"베테랑 FA의 이적이 쉬워진다.","implementation":"FA 보상 계산에서 C등급 제외."},
+    {"id":"R-24","name":"시즌 중 외국인 교체 횟수 확대","category":"외국인 선수","change":"시즌 중 일반 외국인 선수 교체 허용 횟수를 2회에서 3회로 늘린다.","trigger":"외국인 선수 부상·부진 대응 요구.","prob":50,"effective":"통과 다음 시즌부터.","transition":"교체 횟수는 시즌마다 새로 센다.","impact":"외국인 선수 부진의 위험이 줄어든다.","implementation":"교체 허용 횟수 +1."},
+    {"id":"R-25","name":"입장 수입 리그 분배","category":"재정·샐러리캡","change":"홈 경기 입장권 수입의 10%를 리그가 모아 10개 구단에 똑같이 나눈다.","trigger":"구단 간 수입 격차 확대.","prob":40,"effective":"통과 다음 시즌부터.","transition":"매주 정산한다.","impact":"인기 구단 수입이 조금 줄고 비인기 구단 수입이 는다.","implementation":"주간 재정 정산에 분배 거래를 추가한다."},
+    {"id":"R-26","name":"더블헤더 폐지","category":"경기 규칙","change":"우천 취소 경기를 더블헤더로 편성하지 않고 휴식일이나 시즌 말에 편성한다.","trigger":"선수 혹사·부상 우려.","prob":45,"effective":"통과 다음 시즌부터.","transition":"이미 편성된 더블헤더는 유지한다.","impact":"선수 피로는 줄지만 시즌 종료가 늦어질 수 있다.","implementation":"재편성 규칙에서 더블헤더를 뺀다."},
+    {"id":"R-27","name":"FA 계약 연봉 상한","category":"FA·계약","change":"FA 계약의 연평균 연봉을 경쟁균형세 상한의 8%로 제한한다.","trigger":"대형 FA 몸값 과열.","prob":35,"effective":"통과 다음 FA 시장부터.","transition":"기존 계약에는 소급하지 않는다.","impact":"대형 FA 영입 비용이 줄고 자금력 차이의 영향이 작아진다.","implementation":"FA 제안 연봉에 상한을 둔다."},
+    {"id":"R-28","name":"올스타 휴식기 확대","category":"일정","change":"올스타 휴식기를 4일에서 6일로 늘린다.","trigger":"여름철 체력 부담, 부상 증가.","prob":50,"effective":"통과 다음 시즌부터.","transition":"정규시즌 경기 수는 그대로 두고 종료일이 이틀 늦어진다.","impact":"휴식기 동안 선수 피로가 더 많이 회복된다.","implementation":"일정 편성과 휴식기 피로 회복량을 조정한다."}
 ]
 
 # ==============================
@@ -347,7 +357,7 @@ def migrate_v031(game):
             fix_name(p)
             if not p.get("seasons_registered") and p.get("status") == "1군":
                 p["seasons_registered"] = max(0, int(p.get("age", 25)) - 20 - random.randint(0, 2))
-            p.setdefault("stats", {"G":0,"AB":0,"H":0,"HR":0,"RBI":0,"W":0,"IP":0.0,"ER":0,"SO":0})
+            p.setdefault("stats", new_stats())
     for p in game.get("free_agents", []):
         fix_name(p)
     if game.get("fan_interest", 0) <= 35 and game.get("team") in TEAM_INFO:
@@ -411,7 +421,7 @@ def new_player(team, idx, strength, future=False):
             "injury": None, "injury_days": 0, "rehab_score": 0, "morale": random.randint(55, 85),
             "contract_years": 1 if foreign else (3 if rookie else (random.randint(2, 4) if ovr >= 75 else random.randint(1, 4))),
             "contract": {"years": None, "salary_by_year": [], "guaranteed": True, "bonuses": [], "team_option": False, "player_option": False},
-            "stats": {"G": 0, "AB": 0, "H": 0, "HR": 0, "RBI": 0, "W": 0, "IP": 0.0, "ER": 0, "SO": 0},
+            "stats": new_stats(),
             "real_player": True, "rookie": rookie,
         }
         return player
@@ -440,7 +450,7 @@ def new_player(team, idx, strength, future=False):
         "status":"퓨처스" if future else "1군", "condition":random.randint(65,100), "fatigue":random.randint(0,20),
         "injury":None, "injury_days":0, "rehab_score":0, "morale":random.randint(55,85),
         "contract_years":random.randint(1,4), "contract":{"years":None,"salary_by_year":[],"guaranteed":True,"bonuses":[],"team_option":False,"player_option":False},
-        "stats":{"G":0,"AB":0,"H":0,"HR":0,"RBI":0,"W":0,"IP":0.0,"ER":0,"SO":0}
+        "stats":new_stats()
     }
     return player
 
@@ -491,7 +501,7 @@ def make_fictional_name(team, seed, idx):
             return candidate
     return f"신인{seed}"
 
-def build_schedule(teams, season=2027):
+def build_schedule(teams, season=2027, long_break=False):
     """규칙서 4(확정): 구단당 144경기, 상대별 16경기(홈 8·원정 8), 홈·원정 시리즈, 월요일 휴식.
     KBO 편성 원칙을 따라 9개 상대와 3연전 4회 + 2연전 2회(= 16경기)를 치른다.
     화~목 / 금~일 3연전이 기본 틀이며, 2연전 뒤에는 이동·휴식일을 둔다."""
@@ -521,7 +531,19 @@ def build_schedule(teams, season=2027):
     current_date = datetime(season, 3, 26)
     while current_date.weekday() != 4:
         current_date += timedelta(days=1)
+    allstar_done = False
     for series_no, (rnd, length, flipped) in enumerate(series_plan, start=1):
+        # 올스타 휴식기 (KBO: 7월 둘째 주 전후 목~월 휴식, 토요일 올스타전). 시리즈가 바뀌는 시점에 넣는다.
+        if not allstar_done and ((current_date >= datetime(season, 7, 9) and current_date.weekday() in (3, 4)) or current_date >= datetime(season, 7, 16)):
+            while current_date.weekday() == 0:
+                current_date += timedelta(days=1)
+            break_from = current_date
+            asg = current_date + timedelta(days=(5 - current_date.weekday()) % 7)      # 그 주(또는 다음) 토요일
+            resume = asg + timedelta(days=5 if long_break else 3)                       # 토 → 화요일 재개 (R-28: 목요일)
+            schedule.append({"date": asg.strftime("%Y-%m-%d"), "series_no": None, "game_no": None, "games": [], "allstar": True,
+                             "break_from": break_from.strftime("%Y-%m-%d"), "break_to": (resume - timedelta(days=1)).strftime("%Y-%m-%d")})
+            current_date = resume
+            allstar_done = True
         for game_no in range(1, length + 1):
             while current_date.weekday() == 0:  # Monday league-wide rest day
                 current_date += timedelta(days=1)
@@ -566,7 +588,7 @@ def create_game(team):
     schedule=build_schedule(teams, 2027)
     staff = {}
     for role, base_skill, salary in STAFF_ROLE_BASELINE:
-        staff[role] = {"id": uuid.uuid4().hex[:12], "role":role, "name":random.choice(REAL_STAFF_BY_ROLE.get(role, ["김용희","김민호","정경배","조인성"])), "grade":staff_grade(base_skill), "skills":{"전문성":base_skill,"리더십":max(40,min(95,base_skill+random.randint(-10,10))),"협업":random.randint(45,90)}, "salary":salary, "contract_years":random.randint(1,3), "age":random.randint(35,60), "health":random.randint(75,100), "career_seasons":random.randint(2,20)}
+        staff[role] = {"id": uuid.uuid4().hex[:12], "role":role, "name":pick_staff_person({"staff": staff}, role), "grade":staff_grade(base_skill), "skills":{"전문성":base_skill,"리더십":max(40,min(95,base_skill+random.randint(-10,10))),"협업":random.randint(45,90)}, "salary":salary, "contract_years":random.randint(1,3), "age":random.randint(35,60), "health":random.randint(75,100), "career_seasons":random.randint(2,20)}
     game={"schema_version":3,"ruleset_version":"Dynasty-2026-v0.5","game_id":game_id,"team":team,"season":2027,"week":0,"day_index":0,"teams":teams,"rosters":rosters,"standings":standings,"finances":finances,"schedule":schedule,"game_log":[],"season_history":[],"phase":"정규시즌","fa_days_left":0,"trade_offers":[],"next_trade_id":1,"reports":["2027시즌 단장 업무가 시작되었습니다. 선수단과 예산을 확인하세요."],"free_agents":[],"fa_offers":[],"fa_market_generated":False,"staff":staff,"rule_state":{"season":2027,"event_history":[],"active_rules":[],"next_event_id":1,"last_event_season":None},"processed_week_ids":[],"ledger_version":2,"event_ids_processed":[],"weekly_reports":[],"career_records":{},"club_history":[],"fan_interest":TEAM_INFO[team]["fans"],"team_morale":65,"manager_rating":70,"owner_trust":65,"owner_bad_reviews":0,"manager_name":"초대 단장","manager_start_season":2027,"manager_history":[],"manager_fired":False,"injury_list":[],"draft_pool":[],"postseason":None,"season_budget_snapshot":{},"foreign_pool":[],"foreign_market_generated":False,"foreign_signings":[],"retired_players":[],"hall_of_fame":[],"postponed_games":[],"cap_violations":{},"migrated_v031":True,"real_names_migrated_v1":True,"roster_capacity_migrated_v1":True,"released_players":[]}
     # 구단별 초기 1군 등록 인원을 규정 한도에 맞춘다.
     for club in teams:
@@ -695,7 +717,7 @@ def roster_total_limit(game):
 
 def foreign_limits(game):
     season = game.get("season", 2027)
-    general = int(rule_data(season, "foreign_general"))
+    general = int(rule_data(season, "foreign_general")) + (1 if rule_is_active(game, "R-20") else 0)
     asia = int(rule_data(season, "asia_quota")) + (1 if rule_is_active(game, "R-12") else 0)
     return general, asia
 
@@ -708,7 +730,9 @@ def fa_service_requirement(game):
     return max(1, base - 1) if rule_is_active(game, "R-07") else base
 
 def draft_round_count(game):
-    return int(rule_data(game.get("season", 2027), "draft_rounds"))
+    """R-03(연고 우선 지명)·R-04(지역 연고 추가 라운드)는 지명 기회를 한 라운드씩 늘리는 방식으로 반영한다
+    (게임에 출신 지역 데이터가 없어 지역 판정 대신 추가 라운드로 단순화)."""
+    return int(rule_data(game.get("season", 2027), "draft_rounds")) + (1 if rule_is_active(game, "R-03") else 0) + (1 if rule_is_active(game, "R-04") else 0)
 
 def postseason_team_count(game):
     return 6 if rule_is_active(game, "R-09") else int(rule_data(game.get("season", 2027), "postseason_teams"))
@@ -862,6 +886,8 @@ def staff_effect(game, team, role, key="전문성"):
     if not staff:
         return -0.3
     value = int(staff.get("skills", {}).get(key, 60))
+    if key == "전문성":
+        value += staff_synergy(game)["bonus"].get(role, 0)      # 친정·감독 인연 시너지
     return max(-1.0, min(1.0, (value - 65) / 30))
 
 def team_strength(game, team):
@@ -910,10 +936,15 @@ def reschedule_postponed(game, fixture, rain_date):
     makeup = {"home": home, "away": away, "played": False, "series_no": fixture.get("series_no"), "game_no": fixture.get("game_no"), "makeup": True, "postponed_from": rain_date}
     by_date = {day["date"]: i for i, day in enumerate(schedule)}
     rain_dt = datetime.strptime(rain_date, "%Y-%m-%d")
+    blocked = set()       # 올스타 휴식기에는 재편성하지 않는다
+    for day in schedule:
+        if day.get("allstar"):
+            d0 = datetime.strptime(day["break_from"], "%Y-%m-%d"); d1 = datetime.strptime(day["break_to"], "%Y-%m-%d")
+            while d0 <= d1: blocked.add(d0.strftime("%Y-%m-%d")); d0 += timedelta(days=1)
     last_date = datetime.strptime(schedule[-1]["date"], "%Y-%m-%d")
     dh_months = rule_data(season, "doubleheader_allowed_months")
     # KBO 2026 더블헤더 조건: 허용 기간 내 토요일 경기 취소 시 일요일 더블헤더
-    if rain_dt.weekday() == 5 and dh_months[0] <= rain_dt.month <= dh_months[1]:
+    if rain_dt.weekday() == 5 and dh_months[0] <= rain_dt.month <= dh_months[1] and not rule_is_active(game, "R-26"):
         sunday = (rain_dt + timedelta(days=1)).strftime("%Y-%m-%d")
         idx = by_date.get(sunday)
         if idx is not None and idx >= start and any({g["home"], g["away"]} == {home, away} for g in schedule[idx]["games"]):
@@ -924,7 +955,7 @@ def reschedule_postponed(game, fixture, rain_date):
     cursor = rain_dt + timedelta(days=1)
     while cursor <= last_date + timedelta(days=21):
         key = cursor.strftime("%Y-%m-%d")
-        if cursor.weekday() != 0:
+        if cursor.weekday() != 0 and key not in blocked:
             if key in by_date:
                 idx = by_date[key]
                 if idx >= start:
@@ -953,72 +984,309 @@ def recover_injury_one_day(game, team, p):
         if team == game.get("team"):
             game["reports"].insert(0, f"재활 복귀: {p['name']} 선수의 회복 평가가 기준을 충족했습니다.")
 
+# ---- 경기 기록 (v0.43): sim_engine으로 타석 단위 경기 진행, KBO 공식 기록 항목 누적 ----
+BAT_KEYS = ("PA", "AB", "H", "2B", "3B", "HR", "R", "RBI", "BB", "BSO", "SB", "CS")
+PIT_KEYS = ("GS", "W", "L", "SV", "HLD", "OUTS", "HA", "HRA", "BBA", "SO", "RA", "ER")
+PITCHER_POS = ("SP", "RP", "CP")
+LINEUP_POSITIONS = ("C", "1B", "2B", "3B", "SS", "LF", "CF", "RF")
+
+def new_stats():
+    """시즌 개인 기록. 타자: 타석·타수·안타·2루타·3루타·홈런·득점·타점·볼넷·삼진(BSO)·도루·도루자.
+    투수: 경기(G)·선발·승·패·세이브·홀드·아웃카운트(OUTS, 이닝=OUTS/3)·피안타·피홈런·볼넷·탈삼진(SO)·실점·자책.
+    IP는 화면 호환용으로 OUTS/3 값을 함께 둔다."""
+    s = {"G": 0, "IP": 0.0}
+    for k in BAT_KEYS + PIT_KEYS: s[k] = 0
+    return s
+
+def ensure_stats(p):
+    st = p.setdefault("stats", new_stats())
+    for k, v in new_stats().items(): st.setdefault(k, v)
+    return st
+
+def stat_ip_text(outs):
+    """KBO 표기 이닝: 150 1/3."""
+    outs = int(outs or 0)
+    whole, rem = divmod(outs, 3)
+    return f"{whole}" + (f" {rem}/3" if rem else "")
+
+def batting_rates(st):
+    st = st or {}
+    ab = int(st.get("AB", 0)); h = int(st.get("H", 0)); bb = int(st.get("BB", 0)); pa = int(st.get("PA", 0)) or (ab + bb)
+    tb = h + int(st.get("2B", 0)) + 2 * int(st.get("3B", 0)) + 3 * int(st.get("HR", 0))
+    avg = h / ab if ab else 0.0; obp = (h + bb) / pa if pa else 0.0; slg = tb / ab if ab else 0.0
+    return {"AVG": avg, "OBP": obp, "SLG": slg, "OPS": obp + slg, "TB": tb, "PA": pa}
+
+def pitching_rates(st):
+    st = st or {}
+    outs = int(st.get("OUTS", 0)) or int(round(float(st.get("IP", 0) or 0) * 3))
+    ip = outs / 3
+    w, l = int(st.get("W", 0)), int(st.get("L", 0))
+    return {"ERA": (int(st.get("ER", 0)) * 9 / ip) if ip else None, "WHIP": ((int(st.get("HA", 0)) + int(st.get("BBA", 0))) / ip) if ip else None,
+            "IP": ip, "OUTS": outs, "IP_TEXT": stat_ip_text(outs), "WPCT": (w / (w + l)) if (w + l) else None}
+
+def fmt_rate(v, digits=3):
+    """타율 표기: .312 (1 이상이면 1.025)."""
+    if v is None: return "-"
+    s = f"{v:.{digits}f}"
+    return s[1:] if s.startswith("0.") else s
+
+app.jinja_env.globals.update(batting_rates=batting_rates, pitching_rates=pitching_rates, stat_ip_text=stat_ip_text, fmt_rate=fmt_rate)
+
+def skill_of(p, key):
+    return int((p.get("skills") or {}).get(key, p.get("ovr", 60)))
+
+def build_lineup(game, team):
+    """감독의 선발 라인업: 포지션별 최고 OVR(피로가 크면 휴식) + 지명타자. 타순은 출루형 1·2번, 강타자 3~5번."""
+    hitters = [p for p in active_roster(game, team) if p["position"] not in PITCHER_POS and not p.get("injury")]
+    def rest(p): return int(p.get("fatigue", 0)) > 70 or random.random() < 0.05
+    chosen = []
+    for pos in LINEUP_POSITIONS:
+        cands = sorted([p for p in hitters if p["position"] == pos and p not in chosen], key=lambda p: int(p.get("ovr", 0)), reverse=True)
+        if len(cands) > 1 and rest(cands[0]): cands = cands[1:] + cands[:1]
+        if cands: chosen.append(cands[0])
+    leftovers = sorted([p for p in hitters if p not in chosen], key=lambda p: int(p.get("ovr", 0)), reverse=True)
+    while len(chosen) < 9 and leftovers:
+        chosen.append(leftovers.pop(0))
+    if len(chosen) < 9:   # 야수가 모자라면 투수까지 타석에 선다 (정상 운영에서는 생기지 않음)
+        extra = sorted([p for p in active_roster(game, team) if p not in chosen and not p.get("injury")], key=lambda p: int(p.get("ovr", 0)), reverse=True)
+        chosen += extra[:9 - len(chosen)]
+    if not chosen:
+        chosen = active_roster(game, team)[:9] or game["rosters"][team][:9]
+    by_power = sorted(chosen, key=lambda p: skill_of(p, "장타") * 1.4 + skill_of(p, "컨택"), reverse=True)
+    middle = by_power[:3]
+    by_obp = sorted([p for p in chosen if p not in middle], key=lambda p: skill_of(p, "선구") + skill_of(p, "컨택") + skill_of(p, "주루") * 0.5, reverse=True)
+    top = by_obp[:2]
+    rest_ = sorted([p for p in chosen if p not in middle and p not in top], key=lambda p: int(p.get("ovr", 0)), reverse=True)
+    return top + middle + rest_
+
+def pick_starter(game, team):
+    """5인 선발 로테이션. 선발 투수가 5명보다 적으면 체력이 좋은 불펜 투수가 대체 선발로 나선다. 피로가 큰 투수는 건너뛴다."""
+    pitchers = [p for p in active_roster(game, team) if p["position"] in PITCHER_POS and not p.get("injury")]
+    if not pitchers:
+        pitchers = [p for p in active_roster(game, team) if not p.get("injury")] or active_roster(game, team) or game["rosters"][team]
+    sps = sorted([p for p in pitchers if p["position"] == "SP"], key=lambda p: int(p.get("ovr", 0)), reverse=True)[:5]
+    if len(sps) < 5:
+        spot = sorted([p for p in pitchers if p not in sps and p["position"] != "CP"], key=lambda p: skill_of(p, "체력") + int(p.get("ovr", 0)), reverse=True)
+        sps += spot[:5 - len(sps)]
+    if not sps: sps = pitchers[:1]
+    rot = game.setdefault("rotation_index", {})
+    idx = int(rot.get(team, 0))
+    for k in range(len(sps)):
+        cand = sps[(idx + k) % len(sps)]
+        if int(cand.get("fatigue", 0)) < 55 or k == len(sps) - 1:
+            rot[team] = (idx + k + 1) % len(sps)
+            return cand, sps
+    return sps[0], sps
+
+def team_env(game, team, strength_info):
+    """규정·팀 상태 보정. 선수 능력은 타석마다 직접 반영되므로 여기서는 사기·컨디션·감독 전술만 작게 넣는다."""
+    hs, info = strength_info
+    intangible = hs - (info["bat"] * .48 + info["pit"] * .52)          # 피로·컨디션·사기·감독 효과
+    env = {"off_mult": max(0.9, min(1.1, 1 + intangible * 0.012)), "bb_mult": 1.0, "k_mult": 1.0, "pc_add": 0}
+    if rule_is_active(game, "R-21"):        # ABS 자동 볼판정: 볼넷 감소, 삼진 증가
+        env["bb_mult"] *= 0.88; env["k_mult"] *= 1.06
+    if rule_is_active(game, "R-11"):        # 투구 시간 제한: 투구 수 소폭 감소
+        env["pc_add"] = -1
+    return env
+
+def apply_box_score(game, side, box, roster_by_id):
+    """박스스코어를 선수 시즌 기록에 더한다."""
+    for pid, line in box["bat"][side].items():
+        p = roster_by_id.get(pid)
+        if not p: continue
+        st = ensure_stats(p); st["G"] += 1
+        for k in BAT_KEYS: st[k] += int(line.get(k, 0))
+    for pid, line in box["pit"][side].items():
+        p = roster_by_id.get(pid)
+        if not p: continue
+        st = ensure_stats(p)
+        if pid not in box["bat"][side]: st["G"] += 1
+        st["GS"] += int(line.get("GS", 0))
+        for k in ("OUTS", "HA", "HRA", "BBA", "SO", "RA", "ER"): st[k] += int(line[k])
+        st["IP"] = round(st["OUTS"] / 3, 2)
+        dec = box["decisions"].get(pid)
+        if dec: st[dec] += 1
+        # 투구 수만큼 피로 누적: 선발은 크게, 불펜은 연투 여부에 영향
+        p["fatigue"] = min(100, int(p.get("fatigue", 0)) + int(line["PC"] * (0.55 if line.get("GS") else 1.1)))
+
 def simulate_one(game, fixture):
+    import sim_engine
     home,away=fixture["home"],fixture["away"]
     day_date = game["schedule"][game["day_index"]]["date"]
-    hs,hinfo=team_strength(game,home); as_,ainfo=team_strength(game,away)
-    hs += random.uniform(-3.0,3.0); as_ += random.uniform(-3.0,3.0)
-    hrun=max(0,round(random.gauss(4.4+(hs-as_)*.045,2.1)))
-    arun=max(0,round(random.gauss(4.15+(as_-hs)*.045,2.1)))
-    extra=False
-    if hrun==arun:
-        # 연장전: R-10 승부치기 시행 시 무승부가 줄고, 아니면 일부 경기가 무승부로 끝난다.
-        tie_prob = 0.03 if rule_is_active(game, "R-10") else 0.08
-        if random.random() >= tie_prob:
-            extra = rule_is_active(game, "R-10")
-            if random.random()<.55: hrun+=1
-            else: arun+=1
+    hstr=team_strength(game,home); astr=team_strength(game,away)
+    hs,hinfo=hstr; as_,ainfo=astr
+    sides = {}
+    roster_maps = {}
+    for side, team, strength in (("home", home, hstr), ("away", away, astr)):
+        starter, rotation = pick_starter(game, team)
+        bullpen = [p for p in active_roster(game, team) if p["position"] in PITCHER_POS and not p.get("injury") and p is not starter and p not in rotation]
+        if len(bullpen) < 3:   # 불펜이 모자라면 오늘 선발이 아닌 선발 투수도 불펜으로
+            bullpen += [p for p in rotation if p is not starter and int(p.get("fatigue", 0)) < 40]
+        roster_maps[team] = {p["id"]: p for p in game["rosters"][team]}
+        sides[side] = {"team": team, "lineup": build_lineup(game, team), "staff": sim_engine.PitchingStaff(starter, bullpen),
+                       "env": team_env(game, team, strength), "by_id": roster_maps[team]}
+    max_inn = 12 if rule_is_active(game, "R-08") else 11
+    box = sim_engine.simulate_game(sides["home"], sides["away"], None, max_innings=max_inn, extra_runner=rule_is_active(game, "R-10"))
+    hrun, arun = box["score"]["home"], box["score"]["away"]
+    extra = box["innings"] > 9
     for team,rs,ra in ((home,hrun,arun),(away,arun,hrun)):
         st=game["standings"][team]; st["RS"]+=rs; st["RA"]+=ra
         if rs>ra: st["W"]+=1; st["streak"]="W"
         elif rs<ra: st["L"]+=1; st["streak"]="L"
         else: st["D"]+=1; st["streak"]="D"
-        roster=[p for p in active_roster(game,team) if not p.get("injury")]
-        batters=[p for p in roster if p["position"] not in ("SP","RP","CP")]
-        for p in batters:
-            if random.random()<.88:
-                p["stats"]["G"]+=1; game_ab=random.randint(2,5); p["stats"]["AB"]+=game_ab
-                hit_rate=max(0.16,min(0.34,0.22+(p["ovr"]-50)*0.0016))
-                hits=sum(1 for _ in range(game_ab) if random.random()<hit_rate)
-                p["stats"]["H"]+=hits
-                if random.random() < max(0.004,min(0.07,0.012+(p["ovr"]-50)*0.00045)):
-                    p["stats"]["HR"]+=1
-                if random.random()<min(0.45,rs*0.075):
-                    p["stats"]["RBI"]+=random.randint(1,2)
-                p["morale"]=max(30,min(95,int(p.get("morale",65))+(1 if hits>=2 else 0)))
-        pitchers=[p for p in roster if p["position"] in ("SP","RP","CP")]
-        starters=sorted([p for p in pitchers if p["position"]=="SP"],key=lambda x:x["ovr"],reverse=True)[:5]
-        if starters:
-            sp=starters[game["day_index"]%len(starters)]
-            sp["stats"]["G"]+=1; sp["stats"]["IP"]+=round(random.uniform(4.0,6.2),1); sp["stats"]["ER"]+=max(0,ra-random.randint(0,2)); sp["stats"]["SO"]+=random.randint(2,8)
-            sp["fatigue"]=min(100,int(sp.get("fatigue",0))+random.randint(10,18))
-            if rs>ra and random.random()<0.62: sp["stats"]["W"]+=1
+    for side, team in (("home", home), ("away", away)):
+        apply_box_score(game, side, box, roster_maps[team])
+        pitched = set(box["used"][side])
+        played = set(box["bat"][side])
         for p in active_roster(game,team):
-            if p["position"]=="SP" and p in starters and p is not starters[game["day_index"]%len(starters)]:
-                p["fatigue"]=max(0,int(p.get("fatigue",0))-random.randint(2,4))
-            else:
-                p["fatigue"]=min(100,max(0,int(p.get("fatigue",0))+random.randint(1,4)-2))
+            if p["position"] in PITCHER_POS and p["id"] not in pitched:
+                p["fatigue"] = max(0, int(p.get("fatigue", 0)) - random.randint(8, 13))   # 하루 휴식 회복
+            elif p["position"] not in PITCHER_POS:
+                p["fatigue"] = min(100, max(0, int(p.get("fatigue", 0)) + (random.randint(1, 3) if p["id"] in played else -random.randint(4, 8))))
             p["condition"]=max(35,min(100,int(p.get("condition",80))+random.randint(-5,4)))
+            if p["id"] in played:
+                hits = box["bat"][side].get(p["id"], {}).get("H", 0)
+                p["morale"]=max(30,min(95,int(p.get("morale",65))+(1 if hits>=2 else 0)))
             if p.get("injury"):
                 recover_injury_one_day(game, team, p)
-            else:
-                # 부상 위험: 나이, 누적 부하(피로), 부상 이력, 컨디션 (규칙서 6 확정)
-                risk = 0.0025 + max(0, p["fatigue"]-55)*0.0005 + max(0, p["age"]-31)*0.0006 + len(p.get("injury_history", []))*0.0008 + max(0, 60-p["condition"])*0.0003
+            elif p["id"] in played or p["id"] in pitched:
+                # 부상 위험: 나이, 누적 부하(피로), 부상 이력, 컨디션 (규칙서 6 확정). 그날 뛴 선수만.
+                risk = 0.0030 + max(0, p["fatigue"]-60)*0.0005 + max(0, p["age"]-31)*0.0006 + len(p.get("injury_history", []))*0.0008 + max(0, 60-p["condition"])*0.0003
                 if random.random() < risk:
-                    p["injury"]=random.choice(["근육 피로 손상","햄스트링 염좌","팔꿈치 염증","손목 타박","발목 염좌"]); p["injury_days"]=random.randint(7,45); p["rehab_score"]=random.randint(0,20)
+                    p["injury"]=random.choice(["근육 피로 손상","햄스트링 염좌","팔꿈치 염증","손목 타박","발목 염좌","옆구리 근육 손상","어깨 염증"]); p["injury_days"]=random.randint(7,45); p["rehab_score"]=random.randint(0,20)
                     p.setdefault("injury_history", []).append({"season":game["season"],"days":p["injury_days"],"diagnosis":p["injury"]})
                     game.setdefault("injury_list",[]).append({"player_id":p["id"],"player_name":p["name"],"team":team,"diagnosis":p["injury"],"days":p["injury_days"],"status":"재활 중","season":game["season"]})
         # 1군에서 빠진(퓨처스로 내려간) 부상 선수도 같은 속도로 재활이 진행되어야 한다.
-        # 이 처리가 없으면 자동 강등된 부상 선수는 시즌이 끝날 때까지 회복하지 못한다.
         for p in game["rosters"].get(team, []):
             if p.get("status") != "1군" and p.get("injury"):
                 recover_injury_one_day(game, team, p)
     fixture["played"]=True
+    names = {}
+    for t in (home, away): names.update({pid: p["name"] for pid, p in roster_maps[t].items()})
+    dec = {v: names.get(k, "") for k, v in box["decisions"].items() if v in ("W", "L", "SV")}
     record={"date":day_date,"home":home,"away":away,"home_score":hrun,"away_score":arun,
-            "reason":explain_result(home,away,hs,as_,hinfo,ainfo,hrun,arun,extra)}
+            "reason":explain_result(home,away,hs,as_,hinfo,ainfo,hrun,arun,extra),
+            "innings": box["innings"], "winning_pitcher": dec.get("W"), "losing_pitcher": dec.get("L"), "save_pitcher": dec.get("SV")}
     if fixture.get("makeup"): record["makeup"]=fixture.get("kind","재편성")
     game["game_log"].append(record)
     return record
+
+# ---- 올스타전 (v0.43) ----
+# KBO 올스타전은 드림 올스타(삼성·롯데·두산·SSG·KT)와 나눔 올스타(LG·KIA·한화·NC·키움)의 맞대결이다.
+ALLSTAR_LEAGUES = {"드림 올스타": ("삼성 라이온즈", "롯데 자이언츠", "두산 베어스", "SSG 랜더스", "KT 위즈"),
+                   "나눔 올스타": ("LG 트윈스", "KIA 타이거즈", "한화 이글스", "NC 다이노스", "키움 히어로즈")}
+ALLSTAR_SLOTS = [("C", 2), ("1B", 2), ("2B", 2), ("3B", 2), ("SS", 2), ("OF", 6), ("DH", 2), ("SP", 5), ("RP", 5), ("CP", 2)]
+
+def allstar_vote_score(game, p, club):
+    """팬 투표 + 선수단 투표를 흉내 낸 점수: 전반기 기록 기여 + 능력치 + 팬 관심(인기 구단 가산)."""
+    st = dict(new_stats()); st.update(p.get("stats") or {})
+    row = {"pitcher": p["position"] in PITCHER_POS, "st": st, "bat": batting_rates(st), "pit": pitching_rates(st)}
+    fans = game.get("fan_interest_by_team", {}).get(club, TEAM_INFO.get(club, {}).get("fans", 60))
+    return award_score(row, None) + int(p.get("ovr", 50)) * 0.25 + fans * 0.05 + random.uniform(0, 3)
+
+def select_allstars(game):
+    squads = {}
+    for league, clubs in ALLSTAR_LEAGUES.items():
+        pool = [(club, p) for club in clubs for p in game["rosters"].get(club, []) if p.get("status") == "1군" and not p.get("injury")]
+        chosen = []
+        for slot, count in ALLSTAR_SLOTS:
+            positions = ("LF", "CF", "RF") if slot == "OF" else (slot,)
+            cands = sorted([(c, p) for c, p in pool if p["position"] in positions and p not in [x[1] for x in chosen]],
+                           key=lambda cp: allstar_vote_score(game, cp[1], cp[0]), reverse=True)
+            if slot == "DH" and len(cands) < count:   # 지명타자 자리는 남은 야수 중 타격이 좋은 선수
+                cands += sorted([(c, p) for c, p in pool if p["position"] not in PITCHER_POS and p not in [x[1] for x in chosen] and (c, p) not in cands],
+                                key=lambda cp: skill_of(cp[1], "장타") + skill_of(cp[1], "컨택"), reverse=True)
+            chosen += cands[:count]
+        squads[league] = chosen
+    return squads
+
+def play_allstar(game, day):
+    """올스타전 진행: 선발 → 경기(기록은 시즌 기록에 넣지 않음) → MVP → 홈런 더비. 선수 사기·팬 관심·리그 배분금 반영."""
+    import copy, sim_engine
+    season = game["season"]
+    if (game.get("allstar") or {}).get("season") == season:
+        return
+    squads = select_allstars(game)
+    sides = {}
+    rosters = {}
+    for side, league in (("home", "드림 올스타"), ("away", "나눔 올스타")):
+        players = [copy.deepcopy(p) for _, p in squads[league]]
+        for p in players: p["fatigue"] = 0
+        hitters = [p for p in players if p["position"] not in PITCHER_POS]
+        pitchers = [p for p in players if p["position"] in PITCHER_POS]
+        sps = sorted([p for p in pitchers if p["position"] == "SP"], key=lambda p: -int(p.get("ovr", 0)))
+        starter = sps[0] if sps else pitchers[0]
+        lineup = sorted(hitters, key=lambda p: -int(p.get("ovr", 0)))[:9]
+        rosters[side] = {p["id"]: p for p in players}
+        staff = sim_engine.PitchingStaff(starter, [p for p in pitchers if p is not starter])
+        staff.limit = 22     # 올스타전: 투수마다 1~2이닝씩
+        sides[side] = {"team": league, "lineup": lineup, "staff": staff, "env": {"off_mult": 1.05}, "by_id": rosters[side]}
+    box = sim_engine.simulate_game(sides["home"], sides["away"], None, max_innings=9)
+    hs, as_ = box["score"]["home"], box["score"]["away"]
+    winner = "드림 올스타" if hs > as_ else "나눔 올스타" if as_ > hs else None
+    win_side = "home" if hs > as_ else "away" if as_ > hs else random.choice(["home", "away"])
+    best, best_score = None, -1
+    for pid, line in box["bat"][win_side].items():
+        sc = line["H"] * 2 + line["HR"] * 4 + line["RBI"] * 1.5 + line["R"] + random.random()
+        if sc > best_score:
+            best, best_score = (pid, line), sc
+    team_of = {p["id"]: c for lg in squads.values() for c, p in lg}
+    name_of = {p["id"]: p["name"] for lg in squads.values() for _, p in lg}
+    mvp = None
+    if best:
+        pid, line = best
+        mvp = {"id": pid, "name": name_of.get(pid), "team": team_of.get(pid), "line": f"{line['AB']}타수 {line['H']}안타" + (f" {line['HR']}홈런" if line["HR"] else "") + (f" {line['RBI']}타점" if line["RBI"] else "")}
+    # 홈런 더비: 장타력 상위 8명, 예선 10아웃·결승 7아웃 방식 간이판
+    sluggers = sorted([(c, p) for lg in squads.values() for c, p in lg if p["position"] not in PITCHER_POS], key=lambda cp: -skill_of(cp[1], "장타"))[:8]
+    def swings(p, outs):
+        hr, out = 0, 0
+        prob = max(0.25, min(0.75, 0.35 + (skill_of(p, "장타") - 65) * 0.012))
+        while out < outs:
+            if random.random() < prob: hr += 1
+            else: out += 1
+        return hr
+    prelim = sorted([(swings(p, 10), c, p) for c, p in sluggers], key=lambda x: -x[0])
+    final = sorted([(swings(p, 7), c, p) for _, c, p in prelim[:2]], key=lambda x: -x[0]) if len(prelim) >= 2 else []
+    derby = {"prelim": [{"name": p["name"], "team": c, "hr": n} for n, c, p in prelim],
+             "final": [{"name": p["name"], "team": c, "hr": n} for n, c, p in final],
+             "winner": ({"name": final[0][2]["name"], "team": final[0][1]} if final else None)}
+    selected_ids = {p["id"] for lg in squads.values() for _, p in lg}
+    recover = 35 if rule_is_active(game, "R-28") else 20        # 휴식기 피로 회복 (R-28 시행 시 더 크게)
+    for club in game["teams"]:
+        for p in game["rosters"][club]:
+            p["fatigue"] = max(0, int(p.get("fatigue", 0)) - recover)
+    for club in game["teams"]:
+        n = 0
+        for p in game["rosters"][club]:
+            if p["id"] in selected_ids:
+                p["morale"] = min(95, int(p.get("morale", 65)) + 3); n += 1
+                p.setdefault("allstar_seasons", []).append(season)
+        fi = game.setdefault("fan_interest_by_team", {})
+        fi[club] = min(100, int(fi.get(club, TEAM_INFO[club]["fans"])) + min(2, n // 3))
+        record_transaction(game, club, "올스타전 배분금", 1500 + n * 150, f"{season} 올스타전 수익 배분 (선발 {n}명)", day["date"], "중계")
+    result = {"season": season, "date": day["date"],
+              "squads": {lg: [{"name": p["name"], "team": c, "position": p["position"], "ovr": p.get("ovr")} for c, p in squads[lg]] for lg in squads},
+              "score": {"드림 올스타": hs, "나눔 올스타": as_}, "winner": winner, "innings": box["innings"], "mvp": mvp, "derby": derby,
+              "break_from": day.get("break_from"), "break_to": day.get("break_to")}
+    game["allstar"] = result
+    ai_midseason_extensions(game)
+    game.setdefault("allstar_history", []).append({"season": season, "winner": winner, "score": result["score"], "mvp": mvp, "derby_winner": derby["winner"]})
+    mine = [p["name"] for c, p in [x for lg in squads.values() for x in lg] if c == game["team"]]
+    game.setdefault("reports", []).insert(0, f"{season} 올스타전: " + (f"{winner} 승리 ({hs}:{as_})" if winner else f"무승부 ({hs}:{as_})") +
+                                       (f" · MVP {mvp['name']}({mvp['team']})" if mvp else "") + (f" · 홈런 더비 우승 {derby['winner']['name']}" if derby["winner"] else "") +
+                                       (f" · 우리 구단 선발 {len(mine)}명: {', '.join(mine[:6])}" if mine else " · 우리 구단 선발 선수 없음"))
+
+@app.route("/allstar")
+def allstar_page():
+    game = require_game()
+    if not game: return redirect(url_for("start_game"))
+    asg_day = next((d for d in game.get("schedule", []) if d.get("allstar")), None)
+    current = game.get("allstar") if (game.get("allstar") or {}).get("season") == game["season"] else None
+    preview = None
+    if not current and game.get("phase") == "정규시즌":
+        preview = {lg: [{"name": p["name"], "team": c, "position": p["position"], "ovr": p.get("ovr")} for c, p in sq] for lg, sq in select_allstars(game).items()}
+    return render_template("allstar.html", game=game, team=game["team"], current=current, preview=preview, asg_day=asg_day,
+                           history=list(reversed(game.get("allstar_history", []))), leagues=ALLSTAR_LEAGUES)
 
 def advance_week_game(game):
     if game.get("phase", "정규시즌") != "정규시즌":
@@ -1043,6 +1311,8 @@ def advance_week_game(game):
         day=game["schedule"][game["day_index"]]
         if week_end and datetime.strptime(day["date"], "%Y-%m-%d") >= week_end:
             break
+        if day.get("allstar"):
+            play_allstar(game, day)
         for fixture in list(day["games"]):
             if fixture.get("played"):
                 continue
@@ -1063,6 +1333,7 @@ def advance_week_game(game):
         game["reports"].insert(0, f"{game['season']} 정규시즌 {rule_data(game['season'],'regular_games')}경기가 모두 끝났습니다. 포스트시즌 메뉴에서 플레이오프를 진행하세요.")
     ai_sign_waiver_players(game)
     # 성장·노화 (규칙서 6): 나이·잠재력·출전·코치·육성 환경 반영, 주간 변동은 소폭.
+    syn_growth = staff_synergy(game)["growth"]
     for team in game["teams"]:
         hit_coach = staff_effect(game, team, "타격 코치"); pit_coach = staff_effect(game, team, "투수 코치"); farm = staff_effect(game, team, "육성 총괄")
         for p in game["rosters"][team]:
@@ -1071,6 +1342,8 @@ def advance_week_game(game):
             if not p.get("injury") and p["age"] < 29:
                 base = 0.18 if p["status"]=="퓨처스" else 0.07
                 if p["status"]=="퓨처스": base += farm*0.06
+                if rule_is_active(game, "R-14") and int(p.get("draft_season") or 0) >= game["season"] - 1: base += 0.04   # R-14: 신인 육성 지원
+                if team == game["team"]: base += syn_growth                                   # 스태프 '사단' 시너지
                 base += coach*0.03
                 if random.random() < max(0.02, base):
                     ceiling = int(p.get("potential", p["ovr"]))
@@ -1114,6 +1387,20 @@ def advance_week_game(game):
         record_transaction(game, team, "선수 연봉", -payroll_cost, f"연봉 총액 {fin['payroll']:,}만원의 주간 분할 지급", week_date, "선수 연봉")
         record_transaction(game, team, "스태프 연봉", -staff_cost, "프런트·코칭스태프 주간 분할 지급", week_date, "스태프 연봉")
         record_transaction(game, team, "운영비", -operations, f"구장 운영·이동·훈련 ({week_games[team]['games']}경기)", week_date, "운영비")
+        if rule_is_active(game, "R-25") and gate:
+            share = int(gate * 0.10)
+            record_transaction(game, team, "입장 수입 리그 분배(납부)", -share, "홈 입장권 수입의 10% 리그 분배 (R-25)", week_date, "리그 분배")
+            league_pool = game.setdefault("_gate_pool_week", {"date": week_date, "amount": 0})
+            league_pool["amount"] += share
+        if rule_is_active(game, "R-18"):
+            young = [p for p in active_roster(game, team) if int(p.get("salary", 0)) <= min_salary(game) * 2 and int(p.get("age", 30)) <= 25 and int((p.get("stats") or {}).get("G", 0)) >= 10]
+            if young:
+                record_transaction(game, team, "저연봉 선수 기용 지원금", 120 * len(young), f"25세 이하 저연봉 1군 선수 {len(young)}명 출전 (R-18)", week_date, "리그 지원")
+    pool = game.pop("_gate_pool_week", None)
+    if pool and pool["amount"]:
+        each = pool["amount"] // len(game["teams"])
+        for team in game["teams"]:
+            record_transaction(game, team, "입장 수입 리그 분배(수령)", each, "리그 입장 수입 분배금 (R-25)", pool["date"], "리그 분배")
     # 사기·팀 분위기·팬 관심 (규칙서 12·13): 연승·연패, 성적, 리더십 반영, 영향 상한
     for team in game["teams"]:
         st=game["standings"][team]
@@ -1124,6 +1411,11 @@ def advance_week_game(game):
         leadership = staff_effect(game, team, "감독", "리더십")
         delta=(1 if pct>=.55 else -1 if pct<.40 else 0)+(1 if st.get("streak")=="W" and random.random()<0.3 else 0)-(1 if st.get("streak")=="L" and random.random()<0.3 else 0)
         if leadership>0.3 and delta<0 and random.random()<0.5: delta=0
+        if team == game["team"]:
+            syn = staff_synergy(game)
+            if syn["morale"] and delta <= 0 and random.random() < min(0.6, 0.2 * syn["morale"]): delta += 1     # 사단 시너지: 분위기 유지
+            if len(syn["hometown"]) >= 2 and random.random() < 0.2:                                          # 친정 레전드: 팬 관심
+                game.setdefault("fan_interest_by_team",{})[team] = min(100, game["fan_interest_by_team"].get(team, TEAM_INFO[team]["fans"]) + 1)
         current=max(30,min(90,current+delta))
         game["team_morale_by_team"][team]=current
         game.setdefault("fan_interest_by_team",{}).setdefault(team, TEAM_INFO[team]["fans"])
@@ -1393,7 +1685,8 @@ def rating_class(value):
 def inject_globals():
     state = load_state()
     game = get_game()
-    out = {"current_season": game["season"] if game else state["season"], "active_rule_count": len(state["active_rules"]), "nav_team": game["team"] if game else session.get("team"), "game_phase": game.get("phase", "정규시즌") if game else None}
+    off_key = offseason_step_key(game) if game else None
+    out = {"nav_off_step": dict((k, l) for k, l, _, _ in OFFSEASON_STEPS).get(off_key), "current_season": game["season"] if game else state["season"], "active_rule_count": len(state["active_rules"]), "nav_team": game["team"] if game else session.get("team"), "game_phase": game.get("phase", "정규시즌") if game else None}
     if game and game.get("team") in game.get("standings", {}):
         # 상단 상태 표시줄: 구단 색, 현재 날짜, 순위·전적, 현금
         team = game["team"]
@@ -1680,7 +1973,7 @@ def roll_waiver_pool_season(game, old_season):
             leave_waiver_pool(game, p, old_season)
         else:
             accumulate_career_record(game, p, p.get("former_team"))
-            p["stats"] = {"G":0,"AB":0,"H":0,"HR":0,"RBI":0,"W":0,"IP":0.0,"ER":0,"SO":0}
+            p["stats"] = new_stats()
             p["injury"] = None; p["injury_days"] = 0; p["rehab_score"] = 0
             p["waiver_ask"] = max(min_salary(game), int(int(p.get("waiver_ask",3000))*0.9)//100*100)
             keep.append(p)
@@ -1765,10 +2058,102 @@ def release_selected_players():
     return redirect(url_for("roster_page"))
 
 # ==============================
-# 시즌 후 선수단 정리 (v0.42): 코칭스태프가 방출 대상을 제안하고 단장이 최종 결정한다
+# 시즌 후 진행 (v0.43): 정해진 순서대로 한 단계씩 진행한다.
+#   포스트시즌 → 시상식 → 구단주 평가 → 선수단 정리 → 신인 드래프트 → FA 시장 → 규정 심의 → 다음 시즌 준비
+# 각 단계의 기능(경로)은 자기 차례에만 동작하고, 할 일을 마치면 자동으로 다음 단계로 넘어간다.
 # ==============================
+OFFSEASON_STEPS = [
+    ("postseason", "포스트시즌", "postseason_page", "와일드카드부터 한국시리즈까지 진행합니다."),
+    ("awards", "시상식", "awards_page", "MVP·신인상·부문별 타이틀·골든글러브를 선정합니다."),
+    ("owner", "구단주 평가", "owner_review", "구단주가 시즌 성과를 평가합니다. 2회 연속 기준 미달이면 해임됩니다."),
+    ("release", "선수단 정리", "release_review_page", "코칭스태프가 정한 방출 명단을 확인하고 확정합니다."),
+    ("draft", "신인 드래프트", "draft_page", "직전 시즌 순위 역순으로 신인을 지명합니다."),
+    ("fa", "FA 시장", "contracts_page", "FA 자격 선수와 계약합니다."),
+    ("rules", "규정 심의", "rules_page", "리그 규정 개정안에 찬반 의견을 냅니다. 안건이 없으면 넘어갑니다."),
+    ("next", "다음 시즌 준비", "offseason_hub", "통산 기록 정리, 은퇴, 연봉 지급, 새 일정 편성 후 다음 시즌을 시작합니다."),
+]
+OFFSEASON_KEYS = [s[0] for s in OFFSEASON_STEPS]
 RELEASE_REVIEW_PHASES = ("시즌 종료", "포스트시즌 종료", "FA 시장", "스토브리그 종료")
 RELEASE_REVIEW_MAX = 15
+
+def infer_offseason_step(game):
+    """예전 세이브(시즌 후 진행 기록이 없는 경우): 지금까지 한 일을 보고 현재 단계를 추정한다."""
+    season = game["season"]
+    if game.get("phase") == "시즌 종료" or (game.get("postseason") or {}).get("season") != season:
+        return 0
+    if not any(a.get("season") == season for a in game.get("awards_history", [])): return 1
+    if not any(r.get("season") == season for r in game.get("owner_reviews", [])): return 2
+    if not (game.get("release_review") or {}).get("closed") or (game.get("release_review") or {}).get("season") != season: return 3
+    ds = game.get("draft_state") or {}
+    if ds.get("season") != season or not ds.get("complete"): return 4
+    if game.get("phase") in ("포스트시즌 종료", "FA 시장"): return 5
+    rs = game.get("rule_state") or {}
+    if any(e.get("season") == season and e.get("status") == "심의 중" for e in rs.get("event_history", [])): return 6
+    return 7
+
+def offseason_state(game):
+    """현재 시즌의 시즌 후 진행 상태. 정규시즌 중이면 None."""
+    if game.get("phase", "정규시즌") == "정규시즌":
+        return None
+    st = game.get("offseason")
+    if not st or st.get("season") != game["season"]:
+        st = {"season": game["season"], "step": infer_offseason_step(game), "done": {}}
+        game["offseason"] = st
+    return st
+
+def offseason_step_key(game):
+    st = offseason_state(game)
+    return OFFSEASON_KEYS[min(st["step"], len(OFFSEASON_KEYS) - 1)] if st else None
+
+def offseason_complete(game, key, summary=""):
+    """key 단계를 끝내고 다음 단계로 넘어간다. 이미 지난 단계면 아무것도 하지 않는다."""
+    st = offseason_state(game)
+    if not st: return
+    idx = OFFSEASON_KEYS.index(key)
+    if st["step"] != idx: return
+    st["done"][key] = summary or "완료"
+    st["step"] = idx + 1
+    if st["step"] < len(OFFSEASON_STEPS):
+        nxt = OFFSEASON_STEPS[st["step"]]
+        game.setdefault("reports", []).insert(0, f"시즌 후 진행: '{OFFSEASON_STEPS[idx][1]}' 완료 → 다음 단계 '{nxt[1]}'")
+
+def offseason_guard(game, key):
+    """key 단계가 아닐 때 기능 경로를 막는다. 막을 때는 이동할 redirect를 돌려준다."""
+    cur = offseason_step_key(game)
+    if cur == key:
+        return None
+    if cur is None:
+        flash("이 기능은 정규시즌이 끝난 뒤 '시즌 후 진행' 순서에 따라 열립니다.", "error")
+    else:
+        label = dict((k, l) for k, l, _, _ in OFFSEASON_STEPS)
+        flash(f"지금은 시즌 후 진행의 '{label[cur]}' 단계입니다. '{label[key]}'은(는) 순서가 되면 진행할 수 있습니다.", "error")
+    return redirect(url_for("offseason_hub"))
+
+app.jinja_env.globals.update(OFFSEASON_STEPS=OFFSEASON_STEPS)
+
+@app.route("/offseason")
+def offseason_hub():
+    game = require_game()
+    if not game: return redirect(url_for("start_game"))
+    st = offseason_state(game)
+    if st: save_game(game)
+    return render_template("offseason.html", game=game, team=game["team"], st=st, steps=OFFSEASON_STEPS,
+                           cur=(OFFSEASON_KEYS[st["step"]] if st and st["step"] < len(OFFSEASON_KEYS) else None))
+
+@app.route("/offseason/skip-rules", methods=["POST"])
+def offseason_skip_rules():
+    """규정 심의 단계에서 심의할 안건이 없거나, 발의하지 않고 넘어갈 때."""
+    game = require_game()
+    if not game: return redirect(url_for("start_game"))
+    blocked = offseason_guard(game, "rules")
+    if blocked: return blocked
+    state = game.setdefault("rule_state", STATE_DEFAULT.copy())
+    if any(e.get("status") == "심의 중" for e in state.get("event_history", [])):
+        flash("심의 중인 안건이 있습니다. 찬반 의견을 먼저 제출하세요.", "error")
+        return redirect(url_for("rules_page"))
+    offseason_complete(game, "rules", "심의 안건 없음")
+    save_game(game)
+    return redirect(url_for("offseason_hub"))
 
 def staff_name(game, role):
     person = game.get("staff", {}).get(role) or {}
@@ -1777,8 +2162,10 @@ def staff_name(game, role):
 def player_season_line(p):
     st = p.get("stats", {})
     if p.get("position") in ("SP", "RP", "CP"):
-        return f"{st.get('G',0)}경기 {float(st.get('IP',0)):.1f}이닝, 평균자책점 {st.get('ER',0)*9/st['IP']:.2f}" if st.get("IP") else "1군 등판 없음"
-    return f"{st.get('G',0)}경기, 타율 {st.get('H',0)/st['AB']:.3f}, 홈런 {st.get('HR',0)}개" if st.get("AB") else "1군 타석 없음"
+        pr = pitching_rates(st)
+        return f"{st.get('G',0)}경기 {st.get('W',0)}승 {st.get('L',0)}패 {pr['IP_TEXT']}이닝, 평균자책점 {pr['ERA']:.2f}" if pr["ERA"] is not None else "1군 등판 없음"
+    br = batting_rates(st)
+    return f"{st.get('G',0)}경기, 타율 {fmt_rate(br['AVG'])}, {st.get('HR',0)}홈런 {st.get('RBI',0)}타점" if st.get("AB") else "1군 타석 없음"
 
 def build_release_proposals(game):
     """사용자 구단의 방출 제안 목록. 외국인과 올해 지명한 신인은 대상이 아니다. 기준에 하나라도 해당하면 제안한다."""
@@ -1811,16 +2198,13 @@ def build_release_proposals(game):
     return proposals[:RELEASE_REVIEW_MAX]
 
 def ensure_release_review(game):
-    """시즌이 끝난 뒤 한 번 제안 목록을 만든다. 이미 팀을 떠난 선수는 목록에서 지운다."""
+    """선수단 정리 단계에 들어오면 코칭스태프 방출 명단을 한 번 만든다. 명단의 선수는 기본으로 '방출'에 체크돼 있다."""
     review = game.get("release_review")
     if not review or review.get("season") != game["season"]:
         review = {"season": game["season"], "proposals": build_release_proposals(game), "closed": False}
         game["release_review"] = review
-        if review["proposals"]:
-            game.setdefault("reports", []).insert(0, f"시즌 후 선수단 정리: 코칭스태프가 방출 대상 {len(review['proposals'])}명을 제안했습니다. 방출 여부는 단장이 결정합니다. 결정하기 전에는 아무도 방출되지 않습니다.")
     ids = {p["id"] for p in game["rosters"][game["team"]]}
-    for x in review["proposals"]:
-        if x["decision"] is None and x["id"] not in ids: x["decision"] = "팀을 떠남"
+    review["proposals"] = [x for x in review["proposals"] if x["id"] in ids or x.get("decision")]
     return review
 
 @app.route("/offseason/release-review")
@@ -1828,47 +2212,43 @@ def release_review_page():
     game = require_game()
     if not game: return redirect(url_for("start_game"))
     team = game["team"]
-    open_now = game.get("phase") in RELEASE_REVIEW_PHASES
+    open_now = offseason_step_key(game) == "release"
     review = ensure_release_review(game) if open_now else (game.get("release_review") if (game.get("release_review") or {}).get("season") == game["season"] else None)
     if open_now: save_game(game)
     roster = game["rosters"][team]; limit = roster_total_limit(game)
     rounds = draft_round_count(game)
-    drafted = sum(1 for p in roster if p.get("draft_season") == game["season"])
     return render_template("release_review.html", game=game, team=team, review=review, open_now=open_now, roster_count=len(roster), roster_limit=limit,
-                           rounds=rounds, drafted=drafted, need=max(0, len(roster) + max(0, rounds - drafted) - limit), cash=int(game["finances"][team].get("cash", 0)))
+                           rounds=rounds, need=max(0, len(roster) + rounds - limit), cash=int(game["finances"][team].get("cash", 0)))
 
 @app.route("/offseason/release-review/decide", methods=["POST"])
 def release_review_decide():
+    """방출 명단 확정: 체크된 선수는 방출, 체크를 푼 선수는 팀에 남긴다. 확정하면 신인 드래프트 단계로 넘어간다."""
     game = require_game()
     if not game: return redirect(url_for("start_game"))
+    blocked = offseason_guard(game, "release")
+    if blocked: return blocked
     team = game["team"]
-    if game.get("phase") not in RELEASE_REVIEW_PHASES:
-        flash("시즌 후 선수단 정리는 정규시즌이 끝난 뒤부터 다음 시즌을 시작하기 전까지 할 수 있습니다.", "error")
-        return redirect(url_for("release_review_page"))
     review = ensure_release_review(game)
     roster = game["rosters"][team]
-    pending = {x["id"]: x for x in review["proposals"] if x["decision"] is None}
+    pending = {x["id"]: x for x in review["proposals"] if not x.get("decision")}
     release_ids = set(request.form.getlist("release_ids")) & set(pending)
-    action = request.form.get("action", "release")
-    targets = [p for p in roster if p["id"] in release_ids] if action == "release" else []
+    targets = [p for p in roster if p["id"] in release_ids]
     total = sum(release_compensation(game, p) for p in targets)
-    if action == "release" and not targets:
-        flash("방출할 선수를 선택하지 않았습니다. 아무도 방출하지 않으려면 '남은 제안 모두 보류'를 누르세요.", "error")
-    elif total > int(game["finances"][team].get("cash", 0)):
-        flash(f"선택한 선수의 잔여 계약 보상금 합계 {total:,}만원을 지급할 현금이 부족합니다.", "error")
-    else:
-        for p in targets:
-            release_to_market(game, team, p, "시즌 후 선수단 정리 (코칭스태프 제안, 단장 승인)")
-            pending[p["id"]]["decision"] = "방출"
-        if action == "keep_all":
-            for x in pending.values():
-                if x["decision"] is None: x["decision"] = "보류 (팀에 남김)"
-            game.setdefault("reports", []).insert(0, f"시즌 후 선수단 정리: 단장이 남은 방출 제안 {len(pending)}건을 모두 보류했습니다. 해당 선수는 팀에 남습니다.")
-            flash(f"남은 방출 제안 {len(pending)}건을 모두 보류했습니다. 해당 선수는 팀에 남습니다.", "success")
-        else:
-            flash(f"{len(targets)}명을 방출했습니다. 잔여 계약 보상금 {total:,}만원을 지급했고, 방출 선수는 자유계약 선수 명단으로 이동했습니다. 선택하지 않은 제안은 그대로 남아 있습니다.", "success")
-        save_game(game)
-    return redirect(url_for("release_review_page"))
+    if total > int(game["finances"][team].get("cash", 0)):
+        flash(f"방출 선수의 잔여 계약 보상금 합계 {total:,}만원을 지급할 현금이 부족합니다. 남길 선수의 체크를 풀어 주세요.", "error")
+        return redirect(url_for("release_review_page"))
+    for p in targets:
+        release_to_market(game, team, p, "시즌 후 선수단 정리")
+        pending[p["id"]]["decision"] = "방출"
+    kept = [x for x in pending.values() if not x.get("decision")]
+    for x in kept: x["decision"] = "잔류"
+    review["closed"] = True
+    summary = f"방출 {len(targets)}명 · 잔류 {len(kept)}명 · 보상금 {total:,}만원"
+    game.setdefault("reports", []).insert(0, f"시즌 후 선수단 정리 확정: {summary}")
+    offseason_complete(game, "release", summary)
+    save_game(game)
+    flash(f"선수단 정리를 확정했습니다. {summary}. 다음은 신인 드래프트입니다.", "success")
+    return redirect(url_for("offseason_hub"))
 
 @app.route("/schedule")
 def schedule_page():
@@ -1893,6 +2273,10 @@ def schedule_page():
             date_key=cursor.isoformat()
             if cursor.weekday()==0 and date_key not in scheduled_by_date:
                 calendar_days.append({"date":date_key,"day_index":None,"fixture":None,"record":None,"current":False,"rest":True,"rest_label":"월요일 휴식","result_class":"rest"})
+            elif date_key in scheduled_by_date and scheduled_by_date[date_key][1].get("allstar"):
+                calendar_days.append({"date":date_key,"day_index":None,"fixture":None,"record":None,"current":False,"rest":True,"rest_label":"⭐ 올스타전","result_class":"rest allstar"})
+            elif any(d.get("allstar") and d["break_from"] <= date_key <= d["break_to"] for d in game["schedule"]):
+                calendar_days.append({"date":date_key,"day_index":None,"fixture":None,"record":None,"current":False,"rest":True,"rest_label":"올스타 휴식기","result_class":"rest"})
             elif date_key in scheduled_by_date:
                 idx, day=scheduled_by_date[date_key]
                 fixture=next((f for f in day.get("games",[]) if team in (f.get("home"),f.get("away"))),None)
@@ -1950,25 +2334,17 @@ FA_COMPENSATION = {
     "C": {"cash_rate": 1.5, "protected": None, "cash_only_rate": 1.5},
 }
 
-def fa_days_elapsed(game):
-    total = int(rule_data(game.get("season", 2027), "fa_window_days"))
-    return total - int(game.get("fa_days_left", total))
-
-def fa_exclusive_period(game):
-    return game.get("phase") == "FA 시장" and fa_days_elapsed(game) < FA_EXCLUSIVE_DAYS
-
-def fa_grade_for(p):
-    """FA 등급: 35세 이상은 C, 그 밖에는 OVR 75 이상 A, 65 이상 B, 나머지 C."""
-    if int(p.get("age", 28)) >= 35: return "C"
-    ovr = int(p.get("ovr", 0))
-    return "A" if ovr >= 75 else "B" if ovr >= 65 else "C"
-
 def fa_compensation_preview(game, player, club, exclude_ids=()):
     """club이 이 FA를 영입할 때 원소속 구단에 내줘야 하는 보상. 원소속 구단이 다시 계약하면 보상이 없다."""
     grade = player.get("fa_grade"); orig = player.get("previous_team")
     if grade not in FA_COMPENSATION or not orig or orig == club or orig not in game.get("rosters", {}):
         return None
-    rule = FA_COMPENSATION[grade]
+    rule = dict(FA_COMPENSATION[grade])
+    if grade == "C" and rule_is_active(game, "R-23"):
+        return None                                       # R-23: C등급 보상 폐지
+    if rule_is_active(game, "R-15"):                      # R-15: 보호 선수 범위 +5, 보상금 비율 하향
+        if rule.get("protected"): rule["protected"] += 5
+        rule["cash_rate"] *= 0.75; rule["cash_only_rate"] *= 0.75
     base = int(player.get("pre_fa_salary", player.get("salary", 0)))
     pick = None
     if rule["protected"] and len(game["rosters"][orig]) < roster_total_limit(game):
@@ -2018,37 +2394,15 @@ def club_strength_now(game, team):
         return TEAM_INFO[team]["strength"]
     return sum(int(p.get("ovr", 50)) for p in active) / len(active)
 
-def fa_offer_score(player, offer, game):
-    pref = fa_player_preference(player)
-    ask = max(1, int(player.get("salary", 5000)))
-    salary = int(offer.get("salary", 0)); years = max(1, int(offer.get("years", 1)))
-    # 계약금: 연봉의 50%가 표준. 그보다 많이 주면 연 환산 금액이 올라가고, 적게 주면 내려간다.
-    bonus = offer.get("bonus")
-    effective = salary if bonus is None else salary + (int(bonus) - salary * 0.5) / years
-    money_score = max(0, min(100, int((effective / ask) * 65)))
-    team = offer.get("team")
-    winning_score = max(0, min(100, int(club_strength_now(game, team) + 10)))
-    role = offer.get("role", "주전 경쟁")
-    if role in ("핵심 주전", "마무리/선발 핵심") and team in game.get("rosters", {}):
-        # 선수는 약속을 그대로 믿지 않는다. 그 구단 1군에 자기보다 확실히 나은 선수가 그 자리에 있으면 '주전 경쟁'으로 받아들인다.
-        base, _ = position_baseline(game, team, player.get("position"))
-        if base is not None and int(player.get("ovr", 50)) < base - 2:
-            role = "주전 경쟁"
-    role_score = {"핵심 주전": 95, "마무리/선발 핵심": 90, "주전 경쟁": 70, "백업": 35}.get(role, 60)
-    loyalty_score = 100 if team == player.get("previous_team") else (100 if team == pref.get("preferred_team") else 25)
-    # 계약 기간 선호: 젊은 선수는 짧게, 30대는 길게
-    ideal_years = 2 if int(player.get("age", 28)) < 29 else 3
-    term_score = max(20, 100 - abs(years - ideal_years) * 20)
-    denom = max(1, pref["money"] + pref["winning"] + pref["role"] + pref["loyalty"] + 10)
-    return int((money_score * pref["money"] + winning_score * pref["winning"] + role_score * pref["role"] + loyalty_score * pref["loyalty"] + term_score * 10) / denom)
-
-def sign_player_to_club(game, player, club, salary, years, source_note, status=None, bonus=None):
+def sign_player_to_club(game, player, club, salary, years, source_note, status=None, bonus=None, option=0):
     """FA 계약 공통 처리: 선수단 이동, 계약 구조, 계약금, 등급별 보상, 연봉 총액·거래 내역, 1군 한도."""
     bonus = int(salary) // 2 if bonus is None else max(0, int(bonus))
     player["team"] = club
     player["status"] = status or ("퓨처스" if int(player.get("ovr", 50)) < 62 else "1군")
     player["salary"] = int(salary); player["contract_years"] = int(years)
-    player["contract"] = {"years": int(years), "salary_by_year": [int(salary)] * int(years), "guaranteed": True, "signing_bonus": bonus, "bonuses": [], "team_option": False, "player_option": False}
+    player["contract"] = {"years": int(years), "salary_by_year": [int(salary)] * int(years), "guaranteed": True, "signing_bonus": bonus, "bonuses": [], "team_option": False, "player_option": False,
+                          "option_total": int(option), "option_per_year": int(option) // max(1, int(years)), "fa_season": game["season"]}
+    player["fa_reset_registered"] = int(player.get("seasons_registered", 0))   # FA 재자격: 이 시점부터 4시즌 등록
     player["fa_signed_season"] = game["season"]   # 이번 시장에서 영입한 FA는 다른 FA의 보상 선수 대상에서 빠진다
     game["rosters"][club].append(player)
     if player in game.get("free_agents", []):
@@ -2056,7 +2410,7 @@ def sign_player_to_club(game, player, club, salary, years, source_note, status=N
     recalc_payroll(game, club)
     record_transaction(game, club, "FA 계약금", -bonus, f"{player['name']} · {years}년 · 연봉 {int(salary):,}만원 ({source_note})", f"{game['season']}-11-{random.randint(10,28):02d}", "계약금")
     comp = apply_fa_compensation(game, player, club)
-    for key in ("fa_preferences", "negotiations", "pre_fa_salary", "fa_ask_initial", "fa_days_no_offer"):
+    for key in ("fa_preferences", "negotiations", "pre_fa_salary", "fa_ask_initial", "fa_days_no_offer", "fa_demand", "fa_decision_elapsed", "fa_postponed"):
         player.pop(key, None)
     enforce_active_limit(game, club, announce=(club == game.get("team")))
     return comp
@@ -2087,19 +2441,24 @@ def generate_ai_fa_offers(game):
     for player in game.get("free_agents", []):
         all_ai = [o for o in game.get("fa_offers", []) if o.get("player_id") == player["id"] and o.get("source") == "AI"]
         pending = [o for o in all_ai if o.get("result") == "검토 중"]
-        if len(pending) >= 3 or len(all_ai) >= 6:
+        if len(pending) >= 3 or len(all_ai) >= 8:
             continue
-        if pending and random.random() < 0.5:
-            continue   # 이미 제안이 있는 선수에게는 이틀에 한 번꼴로 새 구단이 뛰어든다
         ask = int(player.get("salary", 5000)); age = int(player.get("age", 28)); ovr = int(player.get("ovr", 50))
         prev = player.get("previous_team")
+        cap = fa_salary_cap(game)
         def make_offer(club, mult, years, role, need=0):
+            fin_ = game["finances"].get(club, {})
+            rich = max(0.9, min(1.15, int(fin_.get("cash", 0)) / max(1, int(fin_.get("budget", 400000))) + 0.5))   # 현금이 많은 구단일수록 공격적
+            mult = mult * rich
             salary = int(ask * mult) // 100 * 100
+            if cap: salary = min(salary, cap)
             # 지급 한도: 이 구단이 경쟁이 붙었을 때 올릴 수 있는 최대 연봉. 필요도가 높을수록 높다(희망 연봉의 100~150%).
             limit = int(ask * max(mult, min(1.5, 1.05 + max(0, need) * 0.035 + random.uniform(0, 0.08)))) // 100 * 100
+            if cap: limit = min(limit, cap)
             offer = {"id": uuid.uuid4().hex[:10], "player_id": player["id"], "player_name": player["name"], "team": club,
-                     "salary": salary, "bonus": salary // 2, "years": years, "role": role, "source": "AI", "max_salary": limit, "raises": 0,
-                     "day": game.get("fa_days_left", 21), "result": "검토 중", "season": game["season"]}
+                     "salary": salary, "bonus": int(salary * years * 0.35) // 100 * 100, "option": int(salary * years * 0.08) // 100 * 100,
+                     "years": years, "role": role, "source": "AI", "max_salary": limit, "raises": 0,
+                     "round": fa_round(game), "result": "검토 중", "season": game["season"]}
             offer["player_score"] = fa_offer_score(player, offer, game)
             game.setdefault("fa_offers", []).append(offer)
         if exclusive:
@@ -2108,10 +2467,8 @@ def generate_ai_fa_offers(game):
                 rank = ranking.index(prev) + 1
                 fin = game["finances"].get(prev, {})
                 if len(game["rosters"][prev]) < total_limit and int(fin.get("cash", 0)) >= ask and not (rank >= 8 and age >= 33 and random.random() < 0.7) and (ovr >= 60 or age <= 30) and random.random() < (0.75 if fa_club_need(game, prev, player, rank) >= -2 else 0.30):
-                    make_offer(prev, random.uniform(0.88, 1.08), 2 if age < 29 else (3 if age < 33 else 1), "핵심 주전" if ovr >= 72 else "주전 경쟁", fa_club_need(game, prev, player, rank))
+                    make_offer(prev, random.uniform(0.80, 0.98), 2 if age < 29 else (3 if age < 33 else 1), "핵심 주전" if ovr >= 72 else "주전 경쟁", fa_club_need(game, prev, player, rank))
             continue
-        if all_ai and random.random() < 0.5:
-            continue   # 거절당한 뒤에는 며칠 쉬었다가 다른 구단이 다시 제안한다
         scored = []
         for club in game["teams"]:
             # 이미 제안했던 구단은 다시 제안하지 않는다. 단, 우선 협상 기간에 거절당한 원소속 구단은 시장에서 한 번 더 제안할 수 있다.
@@ -2133,121 +2490,198 @@ def generate_ai_fa_offers(game):
                 continue
             scored.append((need + random.uniform(-2, 2), club, need, rank))
         scored.sort(key=lambda x: x[0], reverse=True)
-        for _, club, need, rank in scored[:(1 if pending else 2)]:
+        bidders = 3 if ovr >= 75 else 2 if ovr >= 66 else 1          # 대형 FA일수록 경쟁 구단이 많다
+        for _, club, need, rank in scored[:max(0, bidders - len(pending))]:
             mult = max(0.85, min(1.35, 0.92 + need * 0.025 + random.uniform(0, 0.08)))
             years = random.randint(1, 2) if rank >= 8 or age >= 33 else random.randint(2, 4)
             role = "핵심 주전" if need >= 4 else ("주전 경쟁" if need >= 0 else "백업")
             make_offer(club, mult, years, role, need)
 
-# ---- FA 경쟁 입찰 (v0.42) ----
-# 선수는 제안을 받는 즉시 답하지 않는다. 모든 구단의 제안을 모아 두었다가 정해진 결정일에 평가 점수가 가장 높은 제안을 고른다.
-FA_ACCEPT_SCORE = 50          # 결정일에 최고 제안이 이 점수 이상이면 계약
-FA_ACCEPT_SCORE_LAST = 40     # 시장 마지막 날 기준
-FA_EXCLUSIVE_ACCEPT = {"A": 78, "B": 72, "C": 66}   # 우선 협상 기간 종료일에 원소속 구단 제안을 받아들이는 기준
-FA_DECISION_WAIT = {"A": (5, 9), "B": (4, 7), "C": (3, 6)}   # 우선 협상 종료 후 결정일까지 걸리는 날 수 범위
+# ---- FA 시장 (v0.43): KBO 등급·총액 계약·라운드 진행 ----
+# 1라운드 우선 협상(원소속 구단만) → 2라운드 1차 시장(전 구단 경쟁) → 3라운드 2차 시장(남은 선수 요구액 15% 인하).
+# 단장이 '라운드 마감'을 누르면 다른 구단의 입찰·인상과 선수의 결정이 한꺼번에 처리된다(날짜를 하루씩 넘기지 않는다).
+FA_ROUNDS = {1: "우선 협상", 2: "1차 시장", 3: "2차 시장"}
+FA_ACCEPT_SCORE = 50          # 1차 시장 수락 기준
+FA_ACCEPT_SCORE_LAST = 42     # 2차 시장(마지막) 수락 기준
+FA_EXCLUSIVE_ACCEPT = {"A": 80, "B": 75, "C": 69}   # 우선 협상에서 원소속 구단 제안을 받아들이는 기준
+FA_REACQUIRE_SEASONS = 4      # FA 재자격: FA 계약 후 4시즌 등록
+FA_OFFER_ROLES = ("핵심 주전", "마무리/선발 핵심", "주전 경쟁", "백업")
 
-def fa_decision_day(game, player):
-    """선수의 결정일(시장 개막 후 며칠째인지). 처음 물을 때 한 번 정한다."""
-    if "fa_decision_elapsed" not in player:
-        lo, hi = FA_DECISION_WAIT.get(player.get("fa_grade"), (3, 6))
-        player["fa_decision_elapsed"] = FA_EXCLUSIVE_DAYS + random.randint(lo, hi)
-    return int(player["fa_decision_elapsed"])
+def fa_round(game):
+    return int(game.get("fa_round", 1)) if game.get("phase") == "FA 시장" else 0
+
+def fa_exclusive_period(game):
+    return fa_round(game) == 1
+
+def fa_days_elapsed(game):
+    """구버전 호환: 라운드 진행을 날짜처럼 쓰는 곳을 위해 남겨 둔다."""
+    return {0: 0, 1: 0, 2: FA_EXCLUSIVE_DAYS + 1, 3: FA_EXCLUSIVE_DAYS + 8}.get(fa_round(game), 0)
+
+def fa_salary_cap(game):
+    """R-27: FA 계약 연평균 연봉 상한(경쟁균형세 상한의 8%). 규정이 없으면 None."""
+    return int(salary_cap(game) * 0.08) if rule_is_active(game, "R-27") else None
+
+def fa_grade_ranks(game):
+    """KBO FA 등급용 연봉 순위: 국내 선수만, 구단 내 순위와 리그 전체 순위."""
+    domestic = [(club, p) for club, roster in game["rosters"].items() for p in roster if not p.get("is_foreign")]
+    league = sorted(domestic, key=lambda cp: -int(cp[1].get("salary", 0)))
+    league_rank = {p["id"]: i + 1 for i, (_, p) in enumerate(league)}
+    team_rank = {}
+    for club in game["rosters"]:
+        ordered = sorted([p for c, p in domestic if c == club], key=lambda p: -int(p.get("salary", 0)))
+        for i, p in enumerate(ordered): team_rank[p["id"]] = i + 1
+    return team_rank, league_rank
+
+def fa_grade_for(p, ranks=None):
+    """KBO FA 등급: A = 구단 연봉 3위 이내 + 리그 30위 이내, B = 구단 10위 이내 + 리그 60위 이내, 나머지 C.
+    35세 이상은 C (KBO는 35세 이상 신규 FA를 C등급으로 분류)."""
+    if int(p.get("age", 28)) >= 35: return "C"
+    if not ranks:
+        ovr = int(p.get("ovr", 0)); return "A" if ovr >= 75 else "B" if ovr >= 65 else "C"
+    team_rank, league_rank = ranks
+    tr, lr = team_rank.get(p["id"], 99), league_rank.get(p["id"], 999)
+    if tr <= 3 and lr <= 30: return "A"
+    if tr <= 10 and lr <= 60: return "B"
+    return "C"
+
+def fa_eligible(game, p):
+    """FA 자격: 누적 등록 시즌 기준 충족 + FA 계약 이력이 있으면 그 뒤 4시즌 등록(재자격)."""
+    if int(p.get("seasons_registered", 0)) < fa_service_requirement(game): return False
+    reset = p.get("fa_reset_registered")
+    return reset is None or int(p.get("seasons_registered", 0)) - int(reset) >= FA_REACQUIRE_SEASONS
+
+def fa_ideal_years(p):
+    age = int(p.get("age", 28))
+    return 4 if age <= 29 else 3 if age <= 32 else 2 if age <= 34 else 1
+
+def fa_make_demand(game, p):
+    """선수의 요구안(KBO식 총액): 계약 기간, 연봉, 계약금(총 연봉의 약 35%), 옵션(총 연봉의 약 10%)."""
+    years = fa_ideal_years(p)
+    salary = int(p.get("salary", 5000)) // 100 * 100
+    cap = fa_salary_cap(game)
+    if cap: salary = min(salary, cap)
+    bonus = int(salary * years * 0.35) // 100 * 100
+    option = int(salary * years * 0.10) // 100 * 100
+    p["fa_demand"] = {"years": years, "salary": salary, "bonus": bonus, "option": option, "total": bonus + salary * years + option}
+    return p["fa_demand"]
+
+def fa_effective_annual(offer):
+    """연평균 가치: 연봉 + 계약금/기간 + 옵션의 40%/기간 (옵션은 달성해야 받으므로 일부만 인정)."""
+    years = max(1, int(offer.get("years", 1)))
+    return int(offer.get("salary", 0)) + int(offer.get("bonus", 0)) / years + 0.4 * int(offer.get("option", 0)) / years
+
+def fa_offer_total(offer):
+    return int(offer.get("bonus", 0)) + int(offer.get("salary", 0)) * max(1, int(offer.get("years", 1))) + int(offer.get("option", 0))
+
+def fa_offer_score(player, offer, game):
+    """선수 평가 점수(0~100): 금액(요구안 대비) · 우승 가능성 · 역할 · 원소속/선호 구단 · 계약 기간을 선수 성향 비중으로 합친다.
+    요구안을 그대로 맞추면 금액 점수는 70점."""
+    pref = fa_player_preference(player)
+    demand = player.get("fa_demand") or fa_make_demand(game, player)
+    money_score = max(0, min(100, int(fa_effective_annual(offer) / max(1, fa_effective_annual(demand)) * 70)))
+    team = offer.get("team")
+    winning_score = max(0, min(100, int(club_strength_now(game, team) + 10)))
+    role = offer.get("role", "주전 경쟁")
+    if role in ("핵심 주전", "마무리/선발 핵심") and team in game.get("rosters", {}):
+        base, _ = position_baseline(game, team, player.get("position"))
+        if base is not None and int(player.get("ovr", 50)) < base - 2:
+            role = "주전 경쟁"     # 그 구단 1군에 확실히 나은 선수가 있으면 약속을 믿지 않는다
+    role_score = {"핵심 주전": 95, "마무리/선발 핵심": 90, "주전 경쟁": 70, "백업": 35}.get(role, 60)
+    loyalty_score = 100 if team == player.get("previous_team") else (100 if team == pref.get("preferred_team") else 25)
+    years = max(1, int(offer.get("years", 1)))
+    term_score = max(20, 100 - abs(years - int(demand.get("years", 2))) * 20)
+    denom = max(1, pref["money"] + pref["winning"] + pref["role"] + pref["loyalty"] + 10)
+    return int((money_score * pref["money"] + winning_score * pref["winning"] + role_score * pref["role"] + loyalty_score * pref["loyalty"] + term_score * 10) / denom)
+
+def fa_reaction(score, need):
+    """정확한 점수 대신 보여 주는 선수 반응."""
+    if score >= need + 6: return ("positive", "긍정적 · 이 조건이면 계약할 가능성이 높습니다")
+    if score >= need: return ("maybe", "고민 중 · 다른 구단 제안에 따라 달라질 수 있습니다")
+    return ("negative", "부족 · 지금 조건으로는 계약하지 않을 것 같습니다")
+
+def fa_round_need(game):
+    r = fa_round(game)
+    return None if r == 1 else (FA_ACCEPT_SCORE if r == 2 else FA_ACCEPT_SCORE_LAST)
 
 def fa_pending_offers(game, player):
-    """이 선수에게 걸려 있는 모든 구단의 제안. 평가 점수를 다시 계산해 높은 순으로 돌려준다."""
     offers = [o for o in game.get("fa_offers", []) if o.get("player_id") == player["id"] and o.get("result") == "검토 중"]
     for o in offers: o["player_score"] = fa_offer_score(player, o, game)
-    return sorted(offers, key=lambda o: (o["player_score"], o.get("salary", 0)), reverse=True)
+    return sorted(offers, key=lambda o: (o["player_score"], fa_offer_total(o)), reverse=True)
 
 def fa_ai_raise_offers(game, player):
-    """경쟁에서 밀린 다른 구단이 연봉을 4~10% 올린다. 구단마다 최대 2회, 지급 한도까지만 올린다."""
+    """경쟁에서 밀린 다른 구단이 연봉을 4~10% 올린다. 구단마다 최대 2회, 지급 한도까지만."""
     offers = fa_pending_offers(game, player)
     if len(offers) < 2: return
-    top = offers[0]
+    cap = fa_salary_cap(game)
     for o in offers[1:]:
-        if o.get("source") != "AI" or int(o.get("raises", 0)) >= 2 or int(o["salary"]) >= int(o.get("max_salary", o["salary"])) or random.random() > 0.7:
+        if o.get("source") != "AI" or int(o.get("raises", 0)) >= 2 or int(o["salary"]) >= int(o.get("max_salary", o["salary"])) or random.random() > 0.75:
             continue
         new_salary = min(int(o["max_salary"]), int(int(o["salary"]) * random.uniform(1.04, 1.10)) // 100 * 100)
+        if cap: new_salary = min(new_salary, cap)
         if new_salary <= int(o["salary"]): continue
-        o["salary"] = new_salary; o["bonus"] = new_salary // 2; o["raises"] = int(o.get("raises", 0)) + 1
+        o["salary"] = new_salary; o["bonus"] = int(new_salary * int(o["years"]) * 0.35) // 100 * 100; o["raises"] = int(o.get("raises", 0)) + 1
         o["player_score"] = fa_offer_score(player, o, game)
 
 def fa_try_sign(game, player, offer):
     """선수가 고른 제안의 구단이 정원·현금 조건을 채우면 계약한다. 못 채우면 그 제안은 무효가 된다."""
     club = offer["team"]; fin = game["finances"].get(club, {})
     comp = fa_compensation_preview(game, player, club)
-    bonus = int(offer.get("bonus", int(offer["salary"]) // 2))
+    bonus = int(offer.get("bonus", 0))
     if len(game["rosters"].get(club, [])) >= roster_total_limit(game) or int(fin.get("cash", 0)) < bonus + (comp["cash"] if comp else 0):
         offer["result"] = "구단 정원/재정 부족"
         return False
     offer["result"] = "수락" if offer.get("source") == "GM" else "선수 수락"
     for other in game.get("fa_offers", []):
-        if other.get("player_id") == player["id"] and other is not offer and other.get("result") in ("검토 중", "역제안"):
+        if other.get("player_id") == player["id"] and other is not offer and other.get("result") == "검토 중":
             other["result"] = f"{club}와 계약해 종료"
     stay = club == player.get("previous_team")
-    sign_player_to_club(game, player, club, offer["salary"], offer["years"], ("원소속 재계약" if stay else "단장 FA 영입") if offer.get("source") == "GM" else ("원소속 잔류" if stay else "타 구단 FA 영입"), bonus=bonus)
-    game.setdefault("reports", []).insert(0, f"FA 계약: {player['name']} 선수가 {club}와 {offer['years']}년 · 연봉 {int(offer['salary']):,}만원 · 계약금 {bonus:,}만원에 계약했습니다. (선수 평가 점수 {offer.get('player_score', '-')}점" + (", 원소속 잔류" if stay else "") + ")")
+    sign_player_to_club(game, player, club, offer["salary"], offer["years"], ("원소속 재계약" if stay else "단장 FA 영입") if offer.get("source") == "GM" else ("원소속 잔류" if stay else "타 구단 FA 영입"),
+                        bonus=bonus, option=int(offer.get("option", 0)))
+    total = fa_offer_total(offer)
+    game.setdefault("reports", []).insert(0, f"FA 계약: {player['name']} ({player.get('fa_grade','-')}등급) → {club} · {offer['years']}년 총액 {total:,}만원 (계약금 {bonus:,} · 연봉 {int(offer['salary']):,} · 옵션 {int(offer.get('option',0)):,})" + (" · 원소속 잔류" if stay else ""))
     return True
 
-def fa_daily_decisions(game):
-    """하루 진행 때 실행. 다른 구단의 인상, 우선 협상 종료일 판정, 결정일을 맞은 선수의 선택을 처리한다.
-    사용자 구단에 알려 줄 문장 목록을 돌려준다."""
-    team = game.get("team"); elapsed = fa_days_elapsed(game); last = int(game.get("fa_days_left", 0)) == 0
-    notes = []
+def fa_resolve_round(game):
+    """라운드 마감 처리. 사용자에게 알려 줄 (분류, 문장) 목록을 돌려준다."""
+    team = game.get("team"); r = fa_round(game); notes = []
     for player in list(game.get("free_agents", [])):
-        if elapsed > FA_EXCLUSIVE_DAYS:
-            fa_ai_raise_offers(game, player)
+        if r >= 2:
+            for _ in range(2): fa_ai_raise_offers(game, player)     # 마감 직전 입찰 경쟁
         offers = fa_pending_offers(game, player)
         mine = next((o for o in offers if o.get("team") == team), None)
-        if elapsed <= FA_EXCLUSIVE_DAYS:
-            if elapsed < FA_EXCLUSIVE_DAYS or not offers: continue
-            need = FA_EXCLUSIVE_ACCEPT.get(player.get("fa_grade"), 56)
+        if not offers: continue
+        if r == 1:
+            need = FA_EXCLUSIVE_ACCEPT.get(player.get("fa_grade"), 64)
             if offers[0]["player_score"] >= need and fa_try_sign(game, player, offers[0]):
-                if mine: notes.append(("success", f"{player['name']} 선수가 우선 협상 기간에 우리 제안을 받아들였습니다. (평가 점수 {mine['player_score']}점, 수락 기준 {need}점)" + cap_warning_text(game, team)))
+                if mine and offers[0] is mine: notes.append(("success", f"{player['name']} 선수가 우선 협상에서 잔류 제안을 받아들였습니다."))
             else:
                 for o in offers:
-                    if o.get("result") == "검토 중": o["result"] = "선수 거절 (다른 구단 제안도 받아 보기로 함)"
-                if mine: notes.append(("error", f"{player['name']} 선수가 우선 협상 기간의 우리 제안을 거절했습니다. (평가 점수 {mine['player_score']}점, 수락 기준 {need}점) 이제 모든 구단이 제안할 수 있고, 우리도 다시 제안할 수 있습니다."))
+                    if o.get("result") == "검토 중": o["result"] = "선수 거절 (시장에 나감)"
+                if mine: notes.append(("error", f"{player['name']} 선수가 우선 협상 제안을 거절하고 시장에 나갔습니다. 1차 시장에서 다시 제안할 수 있습니다."))
             continue
-        if elapsed < fa_decision_day(game, player) and not last: continue
-        need = FA_ACCEPT_SCORE_LAST if last else FA_ACCEPT_SCORE
+        need = FA_ACCEPT_SCORE if r == 2 else FA_ACCEPT_SCORE_LAST
         winner = None
         for o in offers:
             if o["player_score"] < need: break
             if fa_try_sign(game, player, o): winner = o; break
-            if o is mine: notes.append(("error", f"{player['name']} 선수가 우리 제안을 골랐지만 소속선수 정원 또는 현금(계약금+보상금)이 부족해 계약이 무효가 되었습니다."))
-        if winner:
-            if winner is mine:
-                rivals = len(offers) - 1
-                notes.append(("success", f"{player['name']} 선수가 우리 제안을 선택했습니다. {winner['years']}년 · 연봉 {int(winner['salary']):,}만원. (평가 점수 {winner['player_score']}점" + (f", 경쟁 구단 {rivals}곳" if rivals else "") + ")" + cap_warning_text(game, team)))
-            elif mine:
-                notes.append(("error", f"{player['name']} 선수가 {winner['team']}의 제안을 선택했습니다. {winner['team']} 제안: {winner['years']}년 · 연봉 {int(winner['salary']):,}만원 · 평가 점수 {winner['player_score']}점. 우리 제안의 평가 점수는 {mine['player_score']}점이었습니다."))
-        elif not last:
-            player["fa_decision_elapsed"] = elapsed + 3
-            player["fa_postponed"] = int(player.get("fa_postponed", 0)) + 1
-            if mine: notes.append(("info", f"{player['name']} 선수가 결정을 3일 미뤘습니다. 받은 제안 중 가장 높은 점수가 {offers[0]['player_score']}점으로 수락 기준 {need}점에 못 미쳤습니다."))
+            if o is mine: notes.append(("error", f"{player['name']} 선수가 우리 제안을 골랐지만 정원 또는 현금(계약금+보상금)이 부족해 무효가 됐습니다."))
+        if winner and mine:
+            if winner is mine: notes.append(("success", f"{player['name']} 선수가 우리 제안을 선택했습니다. {winner['years']}년 총액 {fa_offer_total(winner):,}만원." + cap_warning_text(game, team)))
+            else: notes.append(("error", f"{player['name']} 선수가 {winner['team']}를 선택했습니다 ({winner['years']}년 총액 {fa_offer_total(winner):,}만원)."))
+        elif mine and not winner:
+            notes.append(("info", f"{player['name']} 선수가 아직 결정하지 않았습니다. 받은 제안이 기대에 못 미칩니다."))
     return notes
 
-def update_fa_asking_prices(game):
-    """희망 연봉 변동: 검토 중인 타 구단 제안이 2건 이상이면 3% 인상(처음 금액의 125%까지),
-    제안 없이 4일이 지나면 하루 4%씩 인하(처음 금액의 70%까지)."""
-    if fa_exclusive_period(game):
-        return
-    floor_salary = min_salary(game)
-    for p in game.get("free_agents", []):
-        initial = int(p.setdefault("fa_ask_initial", int(p.get("salary", 5000))))
-        pending = sum(1 for o in game.get("fa_offers", []) if o.get("player_id") == p["id"] and o.get("source") == "AI" and o.get("result") == "검토 중")
-        ask = int(p.get("salary", initial))
-        if pending >= 2:
-            p["fa_days_no_offer"] = 0
-            ask = min(int(initial * 1.25), int(ask * 1.03))
-        elif pending == 0:
-            p["fa_days_no_offer"] = int(p.get("fa_days_no_offer", 0)) + 1
-            if p["fa_days_no_offer"] >= 4:
-                ask = max(int(initial * 0.70), int(ask * 0.96))
-        else:
-            p["fa_days_no_offer"] = 0
-        p["salary"] = max(floor_salary, ask // 100 * 100)
+def fa_start_round(game, r):
+    """새 라운드 시작: 3라운드는 남은 선수 요구액 15% 인하. 다른 구단이 새로 입찰한다."""
+    game["fa_round"] = r
+    if r == 3:
+        for p in game.get("free_agents", []):
+            d = p.get("fa_demand") or fa_make_demand(game, p)
+            for k in ("salary", "bonus", "option"): d[k] = int(int(d[k]) * 0.85) // 100 * 100
+            d["total"] = d["bonus"] + d["salary"] * d["years"] + d["option"]
+            p["salary"] = d["salary"]
+    generate_ai_fa_offers(game)
 
 SKILL_WORDS = {"구위": "공의 힘", "제구": "제구", "구종": "변화구 구사", "체력": "이닝 소화 체력", "위기관리": "위기 관리",
                "컨택": "맞히는 능력", "장타": "장타력", "선구": "선구안", "주루": "주루", "수비": "수비", "송구": "송구"}
@@ -2288,7 +2722,7 @@ def fa_scout_report(game, p, team, comp=None):
     ovr = int(p.get("ovr", 50)); age = int(p.get("age", 28)); ask = int(p.get("salary", 0)); st = p.get("stats", {})
     pitcher = p.get("position") in ("SP", "RP", "CP")
     if pitcher:
-        record = (f"{st.get('G',0)}경기 {st.get('W',0)}승, {float(st.get('IP',0)):.1f}이닝, 평균자책점 {st.get('ER',0)*9/st['IP']:.2f}, 탈삼진 {st.get('SO',0)}개" if st.get("IP") else "이번 시즌 1군 등판 기록 없음")
+        record = (f"{st.get('G',0)}경기 {st.get('W',0)}승, {stat_ip_text(st.get('OUTS') or round(float(st.get('IP',0))*3))}이닝, 평균자책점 {st.get('ER',0)*9/st['IP']:.2f}, 탈삼진 {st.get('SO',0)}개" if st.get("IP") else "이번 시즌 1군 등판 기록 없음")
     else:
         record = (f"{st.get('G',0)}경기, 타율 {st.get('H',0)/st['AB']:.3f}, 홈런 {st.get('HR',0)}개, 타점 {st.get('RBI',0)}개" if st.get("AB") else "이번 시즌 1군 타석 기록 없음")
     strong, weak = skill_summary(p.get("skills"))
@@ -2349,23 +2783,24 @@ def contracts_page():
     released=sorted(waiver_pool(game), key=lambda p:int(p.get("ovr",0)), reverse=True)
     fa_reports={p["id"]: fa_scout_report(game, p, team, comp_preview.get(p["id"])) for p in game["free_agents"]}
     fa_board={}
-    if game.get("phase")=="FA 시장":
-        elapsed=fa_days_elapsed(game)
-        undecided=sum(1 for p in game["free_agents"] if "fa_decision_elapsed" not in p)
+    r = fa_round(game)
+    if r:
         for p in game["free_agents"]:
-            excl=fa_exclusive_period(game)
-            fa_board[p["id"]]={"offers":fa_pending_offers(game,p),
-                "decide_in":(FA_EXCLUSIVE_DAYS-elapsed) if excl else max(1,fa_decision_day(game,p)-elapsed),
-                "need":FA_EXCLUSIVE_ACCEPT.get(p.get("fa_grade"),56) if excl else FA_ACCEPT_SCORE,"postponed":int(p.get("fa_postponed",0))}
-        if sum(1 for p in game["free_agents"] if "fa_decision_elapsed" not in p) != undecided:
-            save_game(game)   # 처음 정해진 결정일을 저장한다. 저장하지 않으면 새로고침할 때마다 다른 날짜가 보인다.
+            pend = fa_pending_offers(game, p)
+            mine = next((o for o in pend if o.get("team") == team), None)
+            need = FA_EXCLUSIVE_ACCEPT.get(p.get("fa_grade"), 64) if r == 1 else fa_round_need(game)
+            fa_board[p["id"]] = {"mine": mine, "rivals": sum(1 for o in pend if o.get("team") != team),
+                                 "reaction": fa_reaction(mine["player_score"], need) if mine else None,
+                                 "demand": p.get("fa_demand") or fa_make_demand(game, p),
+                                 "can_offer": (r != 1 or p.get("previous_team") == team),
+                                 "tries_left": fa_negotiation_limit(p) - fa_negotiations_used(p, team)}
+    extensions = extension_candidates(game) if extension_window_open(game) else []
     outlook=cap_outlook(game, team)
     return render_template("contracts_game.html",game=game,team=team,free_agents=game["free_agents"],fin=game["finances"][team],offers=offers,
         season_over=regular_season_complete(game),cap=cap,cap_now=cap_now,future_burden=future_burden,roster_total=roster_total_limit(game),fa_requirement=fa_service_requirement(game),
-        comp_preview=comp_preview,released=released,exclusive=fa_exclusive_period(game),exclusive_days=FA_EXCLUSIVE_DAYS,
-        exclusive_left=max(0,FA_EXCLUSIVE_DAYS-fa_days_elapsed(game)) if game.get("phase")=="FA 시장" else 0,min_salary_now=min_salary(game),fa_rules=FA_COMPENSATION,fa_reports=fa_reports,outlook=outlook,fa_board=fa_board,accept_score=FA_ACCEPT_SCORE,accept_last=FA_ACCEPT_SCORE_LAST,exclusive_accept=FA_EXCLUSIVE_ACCEPT)
-
-FA_OFFER_ROLES = ("핵심 주전", "마무리/선발 핵심", "주전 경쟁", "백업")   # 순서 = 약속의 무게(앞이 더 큼)
+        comp_preview=comp_preview,released=released,exclusive=fa_exclusive_period(game),fa_round=r,fa_rounds=FA_ROUNDS,min_salary_now=min_salary(game),fa_rules=FA_COMPENSATION,
+        fa_reports=fa_reports,outlook=outlook,fa_board=fa_board,accept_score=FA_ACCEPT_SCORE,accept_last=FA_ACCEPT_SCORE_LAST,exclusive_accept=FA_EXCLUSIVE_ACCEPT,
+        fa_cap=fa_salary_cap(game), extensions=extensions, step=offseason_step_key(game), roles=FA_OFFER_ROLES, reacquire=FA_REACQUIRE_SEASONS)
 
 def fa_negotiation_limit(player):
     """우리 구단이 한 FA에게 보낼 수 있는 제안 수. 첫 제안 1회 + 선수 인내심(2~4)만큼 수정."""
@@ -2376,47 +2811,218 @@ def fa_negotiations_used(player, team):
 
 @app.route("/contracts/negotiate/<player_id>", methods=["POST"])
 def negotiate_free_agent(player_id):
+    """FA 제안. mode=demand 이면 선수 요구안 그대로, 아니면 입력한 조건으로 제안한다. 조건은 올리는 것만 가능."""
     game=require_game()
     if not game: return redirect(url_for("start_game"))
     team=game["team"]; fin=game["finances"][team]
     player=next((p for p in game.get("free_agents",[]) if p["id"]==player_id),None)
+    if game.get("phase")!="FA 시장" or not player:
+        flash("FA 협상은 FA 시장 기간에, 시장에 남아 있는 선수에게만 할 수 있습니다.","error"); return redirect(url_for("contracts_page"))
+    demand = player.get("fa_demand") or fa_make_demand(game, player)
     try:
-        salary=max(min_salary(game),int(request.form.get("salary",0))); years=max(1,min(6,int(request.form.get("years",1))))
-        role=request.form.get("role","주전 경쟁")
-        if role not in FA_OFFER_ROLES: role="주전 경쟁"
-        bonus_raw=request.form.get("bonus","").strip()
-        bonus=max(0,int(bonus_raw)) if bonus_raw else salary//2
+        if request.form.get("mode") == "demand":
+            years, salary, bonus, option = demand["years"], demand["salary"], demand["bonus"], demand["option"]
+        else:
+            years=max(1,min(6,int(request.form.get("years",demand["years"]))))
+            salary=max(min_salary(game),int(request.form.get("salary",demand["salary"])))
+            bonus=max(0,int(request.form.get("bonus",demand["bonus"]) or 0)); option=max(0,int(request.form.get("option",demand["option"]) or 0))
     except (ValueError,TypeError):
-        flash("연봉·계약금·계약 기간을 숫자로 입력해 주세요.","error"); return redirect(url_for("contracts_page"))
-    comp=fa_compensation_preview(game, player, team) if player else None
-    comp_cash=comp["cash"] if comp else 0
-    previous_offer=next((o for o in game.get("fa_offers",[]) if player and o.get("player_id")==player["id"] and o.get("team")==team and o.get("result")=="검토 중"),None)
-    if game.get("phase")!="FA 시장": flash("FA 협상은 FA 시장 기간에만 가능합니다.","error")
-    elif not player: flash("해당 선수는 이미 시장을 떠났습니다.","error")
-    elif fa_exclusive_period(game) and player.get("previous_team")!=team: flash(f"우선 협상 기간입니다. 시장 개막 후 {FA_EXCLUSIVE_DAYS}일 동안은 원소속 구단({player.get('previous_team')})만 협상할 수 있습니다.","error")
-    elif len(game["rosters"].get(team, [])) >= roster_total_limit(game): flash(f"구단 소속선수 {roster_total_limit(game)}명 정원이 가득 찼습니다. 먼저 선수를 정리하세요.","error")
-    elif bonus + comp_cash > fin["cash"]: flash(f"계약금 {bonus:,}만원" + (f"과 보상금 {comp_cash:,}만원" if comp_cash else "") + "을 지급할 현금이 부족합니다.","error")
+        flash("연봉·계약금·옵션·계약 기간을 숫자로 입력해 주세요.","error"); return redirect(url_for("contracts_page"))
+    role=request.form.get("role","주전 경쟁")
+    if role not in FA_OFFER_ROLES: role="주전 경쟁"
+    comp=fa_compensation_preview(game, player, team); comp_cash=comp["cash"] if comp else 0
+    previous=next((o for o in game.get("fa_offers",[]) if o.get("player_id")==player["id"] and o.get("team")==team and o.get("result")=="검토 중"),None)
+    cap = fa_salary_cap(game)
+    if fa_exclusive_period(game) and player.get("previous_team")!=team:
+        flash(f"우선 협상 라운드입니다. 원소속 구단({player.get('previous_team')})만 협상할 수 있습니다.","error")
+    elif cap and salary > cap:
+        flash(f"R-27 FA 연봉 상한 {cap:,}만원을 넘을 수 없습니다.","error")
+    elif len(game["rosters"].get(team, [])) >= roster_total_limit(game):
+        flash(f"구단 소속선수 {roster_total_limit(game)}명 정원이 가득 찼습니다. 먼저 선수를 정리하세요.","error")
+    elif bonus + comp_cash > fin["cash"]:
+        flash(f"계약금 {bonus:,}만원" + (f"과 보상금 {comp_cash:,}만원" if comp_cash else "") + "을 지급할 현금이 부족합니다.","error")
     elif fa_negotiations_used(player, team) >= fa_negotiation_limit(player):
-        flash(f"{player['name']} 선수와의 협상 가능 횟수({fa_negotiation_limit(player)}회)를 모두 썼습니다. 지금 걸려 있는 제안으로 선수의 결정을 기다리세요.","error")
-    elif previous_offer and (salary < int(previous_offer.get("salary",0)) or bonus < int(previous_offer.get("bonus",0)) or FA_OFFER_ROLES.index(role) > FA_OFFER_ROLES.index(previous_offer.get("role","주전 경쟁") if previous_offer.get("role") in FA_OFFER_ROLES else "주전 경쟁")):
-        flash(f"이미 전달한 제안(연봉 {int(previous_offer.get('salary',0)):,}만원 · 계약금 {int(previous_offer.get('bonus',0)):,}만원 · {previous_offer.get('role')})보다 조건을 낮출 수 없습니다. 조건을 낮추려면 제안을 철회하세요. 철회해도 협상 횟수는 돌아오지 않습니다.","error")
+        flash(f"{player['name']} 선수와의 협상 가능 횟수({fa_negotiation_limit(player)}회)를 모두 썼습니다. 지금 제안으로 결정을 기다리세요.","error")
+    elif previous and fa_effective_annual({"years":years,"salary":salary,"bonus":bonus,"option":option}) < fa_effective_annual(previous):
+        flash("이미 전달한 제안보다 조건(연평균 가치)을 낮출 수 없습니다. 조건을 낮추려면 제안을 철회하세요.","error")
     else:
         player.setdefault("negotiations", {})[team] = fa_negotiations_used(player, team) + 1
-        for other in [o for o in game.get("fa_offers",[]) if o.get("player_id")==player["id"] and o.get("team")==team and o.get("result") in ("검토 중","역제안")]:
-            other["result"]="새 제안으로 교체"
-        offer={"id":uuid.uuid4().hex[:10],"player_id":player["id"],"player_name":player["name"],"team":team,"salary":salary,"bonus":bonus,"years":years,"role":role,"source":"GM","season":game["season"],"result":"검토 중","day":game.get("fa_days_left",21),"future_burden":salary*years+bonus}
+        if previous: previous["result"]="새 제안으로 교체"
+        offer={"id":uuid.uuid4().hex[:10],"player_id":player["id"],"player_name":player["name"],"team":team,"salary":salary,"bonus":bonus,"option":option,"years":years,"role":role,
+               "source":"GM","season":game["season"],"result":"검토 중","round":fa_round(game)}
+        offer["future_burden"]=fa_offer_total(offer)
         game.setdefault("fa_offers",[]).insert(0,offer)
-        board=fa_pending_offers(game, player); place=board.index(offer)+1
-        if fa_exclusive_period(game):
-            need=FA_EXCLUSIVE_ACCEPT.get(player.get("fa_grade"),56); left=FA_EXCLUSIVE_DAYS-fa_days_elapsed(game)
-            when=f"우선 협상 기간이 끝나는 {left}일 뒤에 평가 점수가 {need}점 이상이면 계약합니다."
-        else:
-            left=max(1, fa_decision_day(game, player)-fa_days_elapsed(game))
-            when=f"선수는 {left}일 뒤에 결정합니다. 그날 평가 점수가 가장 높고 {FA_ACCEPT_SCORE}점 이상인 제안과 계약합니다. 그 전에 다른 구단이 금액을 올릴 수 있습니다."
-        left_tries=fa_negotiation_limit(player)-fa_negotiations_used(player, team)
-        flash(f"{player['name']} 선수에게 제안을 전달했습니다. 우리 제안의 평가 점수는 {offer['player_score']}점이고, 현재 제안 {len(board)}건 중 {place}위입니다. {when} 남은 협상 횟수 {left_tries}회 (조건은 올리는 것만 가능).","info" if place>1 else "success")
+        offer["player_score"]=fa_offer_score(player, offer, game)
+        need = FA_EXCLUSIVE_ACCEPT.get(player.get("fa_grade"), 64) if fa_round(game) == 1 else fa_round_need(game)
+        cls, text = fa_reaction(offer["player_score"], need)
+        flash(f"{player['name']} 선수에게 {years}년 총액 {fa_offer_total(offer):,}만원을 제안했습니다. 선수 반응: {text}. 결과는 이번 라운드를 마감할 때 나옵니다.", "success" if cls == "positive" else "info")
         save_game(game)
     return redirect(url_for("contracts_page"))
+
+@app.route("/offseason/open-fa", methods=["POST"])
+def open_fa_window():
+    game = require_game()
+    if not game: return redirect(url_for("start_game"))
+    blocked = offseason_guard(game, "fa") if game.get("phase") != "FA 시장" else None
+    if blocked: return blocked
+    if game.get("phase") != "포스트시즌 종료":
+        flash("FA 시장은 포스트시즌 종료 뒤 한 번만 열 수 있습니다.", "error")
+        return redirect(url_for("contracts_page"))
+    game["phase"] = "FA 시장"; game["fa_days_left"] = 0
+    game.setdefault("free_agents", []); game.setdefault("fa_offers", [])
+    if not game.get("fa_market_generated"):
+        ranks = fa_grade_ranks(game)
+        renewals=0; eligible=[]
+        for club, roster in game["rosters"].items():
+            keep=[]
+            for p in roster:
+                if p.get("is_foreign"):
+                    keep.append(p); continue  # 외국인 선수는 시즌이 바뀔 때 1년 단위 재계약 (외국인 메뉴)
+                if player_contract_years(p) <= 1:
+                    if fa_eligible(game, p):
+                        p["fa_grade"]=fa_grade_for(p, ranks)
+                        p["status"]="FA"; p["previous_team"]=club; p["team"]=None
+                        p["pre_fa_salary"]=int(p.get("salary",5000))     # 보상금 산정 기준(직전 연봉)
+                        market = realistic_salary(int(p.get("ovr", 50)), int(p.get("age", 28)))
+                        p["salary"]=max(min_salary(game), int(max(p["pre_fa_salary"] * random.uniform(1.05, 1.3), market * random.uniform(1.0, 1.25))) // 100 * 100)
+                        eligible.append(p)
+                    else:
+                        renew_expiring_player(game, club, p); renewals+=1; keep.append(p)
+                elif p.get("draft_season") == game["season"]:
+                    keep.append(p)   # 이번 드래프트 신인: 계약은 다음 시즌부터 시작하므로 기간을 줄이지 않는다
+                else:
+                    p["contract_years"]=player_contract_years(p)-1; keep.append(p)
+            game["rosters"][club]=keep
+        for club in game["teams"]:
+            if club == game["team"] or int(game["finances"][club].get("cash",0)) >= 0:
+                continue
+            veterans=sorted([p for p in game["rosters"][club] if not p.get("is_foreign") and int(p.get("age",28))>=31],key=lambda p:int(p.get("salary",0)),reverse=True)[:3]
+            for p in veterans:
+                game["rosters"][club].remove(p); send_to_waiver_pool(game, p, club, "재정 정리 방출")
+            if veterans:
+                game.setdefault("reports",[]).insert(0,f"{club} 재정 정리: 고연봉 베테랑 {len(veterans)}명을 방출했습니다.")
+        all_fa = list({p["id"]: p for p in game["free_agents"] + eligible}.values())
+        ranked = sorted(all_fa, key=lambda p: (int(p.get("ovr", 0)) * 2 - max(0, int(p.get("age", 28))-30) * 2 + int(p.get("potential", 0)) * 0.25), reverse=True)
+        game["free_agents"] = ranked[:30]
+        selected_ids = {p["id"] for p in game["free_agents"]}
+        for p in all_fa:
+            if p["id"] not in selected_ids:
+                club = p.get("previous_team") or p.get("former_team")
+                if club in game["rosters"] and len(game["rosters"][club]) < roster_total_limit(game):
+                    p["team"] = club; p["status"] = "퓨처스" if int(p.get("ovr", 50)) < 62 else "1군"
+                    p["salary"] = int(p.pop("pre_fa_salary", p.get("salary", 3000))); p.pop("fa_grade", None)
+                    renew_expiring_player(game, club, p); game["rosters"][club].append(p)
+                else:
+                    retire_player(game, p, club or "무소속", "미계약 은퇴")
+        for club in game["teams"]:
+            recalc_payroll(game, club); enforce_active_limit(game, club, announce=(club==game["team"]))
+        game["fa_market_generated"]=True
+        for p in game["free_agents"]:
+            fa_player_preference(p); fa_make_demand(game, p)
+        game["reports"].insert(0, f"계약 만료 처리: FA 자격 미달 선수 {renewals}명은 연봉 조정 후 재계약했습니다.")
+    fa_start_round(game, 1)
+    game["reports"].insert(0, f"FA 시장 개막: {len(game['free_agents'])}명 공시. 1라운드는 원소속 구단 우선 협상입니다.")
+    save_game(game)
+    flash("FA 시장이 열렸습니다. 1라운드(우선 협상)에서는 우리 구단 출신 FA와만 협상할 수 있습니다. 제안을 마치면 '라운드 마감'을 누르세요.", "success")
+    return redirect(url_for("contracts_page"))
+
+@app.route("/offseason/advance-fa-day", methods=["POST"], endpoint="advance_fa_day")
+@app.route("/offseason/fa-close-round", methods=["POST"])
+def close_fa_round():
+    """라운드 마감: 다른 구단 입찰 경쟁 → 선수 결정 → 다음 라운드 시작(3라운드 뒤 시장 종료)."""
+    game = require_game()
+    if not game: return redirect(url_for("start_game"))
+    if game.get("phase") != "FA 시장":
+        flash("현재 FA 시장이 열려 있지 않습니다.", "error"); return redirect(url_for("contracts_page"))
+    r = fa_round(game)
+    notes = fa_resolve_round(game)
+    for category, text in notes[:12]: flash(text, category)
+    if r < 3:
+        fa_start_round(game, r + 1)
+        game["reports"].insert(0, f"FA {FA_ROUNDS[r]} 마감 → {FA_ROUNDS[r + 1]} 시작 (남은 FA {len(game['free_agents'])}명)")
+        flash(f"{FA_ROUNDS[r]} 라운드를 마감했습니다. 이제 {FA_ROUNDS[r + 1]}입니다." + (" 남은 선수의 요구액이 15% 내려갔습니다." if r + 1 == 3 else ""), "success")
+    else:
+        game["phase"] = "스토브리그 종료"
+        signed = sum(1 for o in game.get("fa_offers", []) if o.get("result") in ("수락", "선수 수락") and o.get("season") == game["season"])
+        for o in game.get("fa_offers", []):
+            if o.get("result") == "검토 중": o["result"] = "마감 종료"
+        offseason_complete(game, "fa", f"FA 계약 {signed}건 · 미계약 {len(game['free_agents'])}명")
+        game["reports"].insert(0, "FA 시장 종료: 미계약 선수는 다음 시즌 개막 전에 원소속 복귀 또는 은퇴 처리됩니다.")
+        flash("FA 시장을 마쳤습니다. 다음은 규정 심의입니다.", "success")
+        save_game(game)
+        return redirect(url_for("offseason_hub"))
+    save_game(game)
+    return redirect(url_for("contracts_page"))
+
+# ---- 비FA 다년 계약(연장 계약) ----
+def extension_window_open(game):
+    """연장 계약: 정규시즌 중, 그리고 시즌 후 진행에서 FA 시장이 열리기 전까지."""
+    if game.get("phase") == "정규시즌": return True
+    return offseason_step_key(game) in ("postseason", "awards", "owner", "release", "draft")
+
+def extension_ask(game, p, years):
+    """연장 계약 요구 연봉: 시장 가치(능력·나이)와 현재 연봉 중 큰 쪽 기준. 길게 묶을수록 젊은 선수는 연봉을 더, 30대는 덜 요구한다."""
+    market = realistic_salary(int(p.get("ovr", 50)), int(p.get("age", 28)))
+    base = max(int(p.get("salary", 3000)) * 1.08, market * 1.12)
+    age = int(p.get("age", 28))
+    term = 1 + (years - 2) * (0.03 if age <= 29 else -0.03)
+    loyalty = 1 - min(0.08, int(p.get("morale", 65)) / 1000)          # 사기가 높으면 소폭 할인
+    salary = int(base * term * loyalty) // 100 * 100
+    cap = fa_salary_cap(game)
+    if cap: salary = min(salary, cap)
+    return {"years": years, "salary": salary, "bonus": int(salary * years * 0.3) // 100 * 100}
+
+def extension_candidates(game):
+    team = game["team"]; season = game["season"]
+    out = []
+    for p in game["rosters"][team]:
+        if p.get("is_foreign") or player_contract_years(p) > 1 or p.get("extension_season") == season: continue
+        if not fa_eligible(game, p): continue      # 이번 오프시즌 FA 시장에 나갈 선수만 (등록 시즌은 FA 시장 뒤에 늘어난다)
+        out.append({"p": p, "asks": [extension_ask(game, p, y) for y in (2, 3, 4)]})
+    return sorted(out, key=lambda x: -int(x["p"].get("ovr", 0)))
+
+@app.route("/contracts/extend/<player_id>", methods=["POST"])
+def extend_contract(player_id):
+    game = require_game()
+    if not game: return redirect(url_for("start_game"))
+    team = game["team"]; fin = game["finances"][team]
+    cand = next((x for x in (extension_candidates(game) if extension_window_open(game) else []) if x["p"]["id"] == player_id), None)
+    try: years = int(request.form.get("years", 3))
+    except ValueError: years = 3
+    if not cand or years not in (2, 3, 4):
+        flash("연장 계약을 제안할 수 없는 선수이거나 기간입니다. 연장 계약은 FA 시장이 열리기 전까지, 다음 FA 대상 선수와만 할 수 있습니다.", "error")
+        return redirect(url_for("contracts_page"))
+    ask = extension_ask(game, cand["p"], years); p = cand["p"]
+    if ask["bonus"] > int(fin.get("cash", 0)):
+        flash(f"연장 계약금 {ask['bonus']:,}만원을 지급할 현금이 부족합니다.", "error"); return redirect(url_for("contracts_page"))
+    next_season = game["season"] + 1
+    p["contract_years"] = 1 + years     # 올해 계약 1년 + 연장 기간 (FA 시장 개막 때 1년이 줄어든다)
+    p["extension"] = {"salary": ask["salary"], "from_season": next_season, "years": years}
+    p["extension_season"] = game["season"]
+    p["fa_reset_registered"] = int(p.get("seasons_registered", 0)) + 1    # 다년 계약 뒤 FA 재자격까지 다시 4시즌
+    p["contract"] = {"years": years, "salary_by_year": [ask["salary"]] * years, "guaranteed": True, "signing_bonus": ask["bonus"], "bonuses": [], "team_option": False, "player_option": False, "extension": True}
+    record_transaction(game, team, "연장 계약금", -ask["bonus"], f"{p['name']} 비FA 다년 계약 {years}년 · {next_season}시즌부터 연봉 {ask['salary']:,}만원", None, "계약금")
+    p["morale"] = min(95, int(p.get("morale", 65)) + 4)
+    game.setdefault("reports", []).insert(0, f"연장 계약: {p['name']} {years}년 · 연봉 {ask['salary']:,}만원(다음 시즌부터) · 계약금 {ask['bonus']:,}만원. FA 시장에 나가지 않습니다.")
+    save_game(game)
+    flash(f"{p['name']} 선수와 {years}년 연장 계약을 맺었습니다. 연봉 {ask['salary']:,}만원은 {next_season}시즌부터 적용됩니다.", "success")
+    return redirect(url_for("contracts_page"))
+
+def ai_midseason_extensions(game):
+    """올스타 휴식기: 다른 구단이 다음 FA 대상인 핵심 선수(OVR 72 이상)와 일부 연장 계약을 맺는다."""
+    for club in game["teams"]:
+        if club == game["team"]: continue
+        cands = [p for p in game["rosters"][club] if not p.get("is_foreign") and player_contract_years(p) <= 1 and int(p.get("ovr", 0)) >= 72
+                 and fa_eligible(game, p) and p.get("extension_season") != game["season"]]
+        for p in cands:
+            if random.random() < 0.35 and int(game["finances"][club].get("cash", 0)) > 20000:
+                years = random.choice([2, 3, 4]); ask = extension_ask(game, p, years)
+                p["contract_years"] = 1 + years; p["extension"] = {"salary": ask["salary"], "from_season": game["season"] + 1, "years": years}
+                p["extension_season"] = game["season"]; p["fa_reset_registered"] = int(p.get("seasons_registered", 0)) + 1
+                record_transaction(game, club, "연장 계약금", -ask["bonus"], f"{p['name']} 비FA 다년 계약 {years}년", None, "계약금")
+                game.setdefault("foreign_news", [])
+                game.setdefault("reports", []).insert(0, f"리그 소식: {club}가 {p['name']}와 {years}년 연장 계약 (FA 시장에 나오지 않음)")
+
 
 @app.route("/contracts/withdraw/<offer_id>", methods=["POST"])
 def withdraw_fa_offer(offer_id):
@@ -2443,105 +3049,6 @@ def renew_expiring_player(game, club, p):
     p["contract"]={"years":p["contract_years"],"salary_by_year":[new_salary]*p["contract_years"],"guaranteed":True,"bonuses":[],"team_option":False,"player_option":False}
     return new_salary
 
-@app.route("/offseason/open-fa", methods=["POST"])
-def open_fa_window():
-    game = require_game()
-    if not game: return redirect(url_for("start_game"))
-    if not regular_season_complete(game):
-        flash("정규시즌 경기를 모두 마친 뒤에 FA 시장을 열 수 있습니다.", "error")
-    elif (game.get("postseason") or {}).get("season") != game.get("season"):
-        flash("FA 시장을 열기 전에 포스트시즌을 완료하세요.", "error")
-    elif game.get("phase") != "포스트시즌 종료":
-        flash("FA 시장은 포스트시즌 종료 직후 한 번만 열 수 있습니다.", "error")
-    else:
-        game["phase"] = "FA 시장"
-        game["fa_days_left"] = int(rule_data(game["season"], "fa_window_days"))
-        game.setdefault("free_agents", []); game.setdefault("fa_offers", [])
-        if not game.get("fa_market_generated"):
-            requirement=fa_service_requirement(game)
-            renewals=0; eligible=[]
-            for club, roster in game["rosters"].items():
-                keep=[]
-                for p in roster:
-                    if p.get("is_foreign"):
-                        keep.append(p); continue  # 외국인 선수는 외국인 메뉴에서 1년 단위 재계약·교체
-                    if player_contract_years(p) <= 1:
-                        if int(p.get("seasons_registered",0)) >= requirement:
-                            p["status"]="FA"; p["previous_team"]=club; p["team"]=None
-                            p["pre_fa_salary"]=int(p.get("salary",5000))     # 보상금 산정 기준(직전 연봉)
-                            p["salary"]=max(min_salary(game),int(p.get("salary",5000)*random.uniform(1.05,1.35)))
-                            p["fa_grade"]=fa_grade_for(p)
-                            eligible.append(p)
-                        else:
-                            renew_expiring_player(game, club, p); renewals+=1; keep.append(p)
-                    elif p.get("draft_season") == game["season"]:
-                        keep.append(p)   # 이번 드래프트 신인: 계약은 다음 시즌부터 시작하므로 기간을 줄이지 않는다
-                    else:
-                        p["contract_years"]=player_contract_years(p)-1; keep.append(p)
-                game["rosters"][club]=keep
-            # 재정 위기 AI 구단의 연봉 정리: 현금이 음수면 고연봉 베테랑을 방출한다. 방출 선수는 자유계약 명단으로 간다.
-            for club in game["teams"]:
-                if club == game["team"] or int(game["finances"][club].get("cash",0)) >= 0:
-                    continue
-                veterans=sorted([p for p in game["rosters"][club] if not p.get("is_foreign") and int(p.get("age",28))>=31],key=lambda p:int(p.get("salary",0)),reverse=True)[:3]
-                for p in veterans:
-                    game["rosters"][club].remove(p)
-                    send_to_waiver_pool(game, p, club, "재정 정리 방출")
-                if veterans:
-                    game.setdefault("reports",[]).insert(0,f"{club} 재정 정리: 고연봉 베테랑 {len(veterans)}명을 방출했습니다. 자유계약 선수 명단으로 이동합니다.")
-            # FA 자격 선수 중 협상 가치가 높은 최대 30명만 시장에 공시하고, 나머지는 원소속 구단과 1년 재계약한다.
-            all_fa = list({p["id"]: p for p in game["free_agents"] + eligible}.values())
-            ranked = sorted(all_fa, key=lambda p: (int(p.get("ovr", 0)) * 2 - max(0, int(p.get("age", 28))-30) * 2 + int(p.get("potential", 0)) * 0.25), reverse=True)
-            game["free_agents"] = ranked[:30]
-            selected_ids = {p["id"] for p in game["free_agents"]}
-            for p in all_fa:
-                if p["id"] not in selected_ids:
-                    club = p.get("previous_team") or p.get("former_team")
-                    if club in game["rosters"] and len(game["rosters"][club]) < roster_total_limit(game):
-                        p["team"] = club; p["status"] = "퓨처스" if int(p.get("ovr", 50)) < 62 else "1군"
-                        p["salary"] = int(p.pop("pre_fa_salary", p.get("salary", 3000))); p.pop("fa_grade", None)
-                        renew_expiring_player(game, club, p); game["rosters"][club].append(p)
-                    else:
-                        retire_player(game, p, club or "무소속", "미계약 은퇴")
-            for club in game["teams"]:
-                recalc_payroll(game, club); enforce_active_limit(game, club, announce=(club==game["team"]))
-            game["fa_market_generated"]=True
-            for p in game["free_agents"]:
-                p["fa_ask_initial"]=int(p.get("salary",5000)); p["fa_days_no_offer"]=0
-                fa_player_preference(p)
-            generate_ai_fa_offers(game)
-            game["reports"].insert(0, f"계약 만료 처리: FA 자격({requirement}시즌 등록) 미달 선수 {renewals}명은 연봉 조정 후 재계약했습니다.")
-        game["reports"].insert(0, f"스토브리그 개막: FA 자격 선수 {len(game['free_agents'])}명이 FA 시장에 진입했습니다. 처음 {FA_EXCLUSIVE_DAYS}일은 원소속 구단 우선 협상 기간입니다.")
-        save_game(game)
-        flash(f"FA 시장이 열렸습니다. {game['fa_days_left']}일 동안만 계약할 수 있고, 처음 {FA_EXCLUSIVE_DAYS}일은 원소속 구단만 협상할 수 있습니다.", "success")
-    return redirect(url_for("contracts_page"))
-
-@app.route("/offseason/advance-fa-day", methods=["POST"])
-def advance_fa_day():
-    game = require_game()
-    if not game: return redirect(url_for("start_game"))
-    if game.get("phase") != "FA 시장":
-        flash("현재 FA 시장이 열려 있지 않습니다.", "error")
-    else:
-        was_exclusive = fa_exclusive_period(game)
-        game["fa_days_left"] = max(0, int(game.get("fa_days_left", 0)) - 1)
-        fa_notes = fa_daily_decisions(game)
-        update_fa_asking_prices(game)
-        generate_ai_fa_offers(game)
-        for category, text in fa_notes: flash(text, category)
-        if was_exclusive and not fa_exclusive_period(game):
-            game["reports"].insert(0, "우선 협상 기간이 끝났습니다. 지금부터 모든 구단이 FA 선수와 협상할 수 있습니다.")
-        if game["fa_days_left"] == 0:
-            game["phase"] = "스토브리그 종료"
-            for o in game.get("fa_offers", []):
-                if o.get("result") in ("검토 중", "역제안"): o["result"] = "마감 종료"
-            game["reports"].insert(0, "FA 시장이 종료되었습니다. 이번 시장에서는 추가 계약을 할 수 없습니다. 미계약 선수는 시즌 개막 전 원소속 복귀 또는 은퇴 처리됩니다.")
-            flash("FA 시장이 종료되었습니다.", "info")
-        else:
-            flash(f"FA 시장 하루 경과 · 남은 기간 {game['fa_days_left']}일", "success")
-        save_game(game)
-    return redirect(url_for("contracts_page"))
-
 def retire_player(game, p, club, reason):
     """규칙서 14: 은퇴 기록과 통산 기록 보존, 명예의 전당 후보 판정."""
     accumulate_career_record(game, p, club)
@@ -2564,8 +3071,9 @@ def accumulate_career_record(game, p, club):
     if not already and (st.get("G",0)>0 or st.get("IP",0)>0):
         counted.append(game["season"])
         rec["seasons"]+=1
-        for k in ("G","AB","H","HR","RBI","W","ER","SO"): rec[k]=rec.get(k,0)+int(st.get(k,0))
-        rec["IP"]=round(rec.get("IP",0)+float(st.get("IP",0)),1)
+        for k in ("G",)+BAT_KEYS+PIT_KEYS: rec[k]=rec.get(k,0)+int(st.get(k,0) or 0)
+        if not st.get("OUTS") and st.get("IP"): rec["OUTS"]=rec.get("OUTS",0)+int(round(float(st["IP"])*3))   # 구버전 기록
+        rec["IP"]=round(rec.get("OUTS",0)/3,1)
     rec["name"]=p["name"]; rec["position"]=p.get("position")
     if club and club not in rec["teams"]: rec["teams"].append(club)
     rec["last_season"]=game["season"]
@@ -2620,9 +3128,11 @@ def apply_salary_cap_check(game, team):
 def start_next_season():
     game = require_game()
     if not game: return redirect(url_for("start_game"))
+    blocked = offseason_guard(game, "next")
+    if blocked: return blocked
     if not regular_season_complete(game) or game.get("phase") != "스토브리그 종료":
         flash("정규시즌 종료 후 FA 시장 기간을 마쳐야 새 시즌을 시작할 수 있습니다.", "error")
-        return redirect(url_for("schedule_page"))
+        return redirect(url_for("offseason_hub"))
     draft_state = game.get("draft_state", {})
     if draft_state.get("season") != int(game.get("season", 2027)) or not draft_state.get("complete"):
         flash(f"새 시즌 시작 전에 신인 드래프트 {draft_round_count(game)}라운드를 완료해야 합니다.", "error")
@@ -2658,6 +3168,8 @@ def start_next_season():
             age = int(p.get("age", 25)); ovr = int(p.get("ovr", 50))
             played = int(p.get("stats", {}).get("G", 0))
             retire = (age >= 40) or (age >= 36 and ovr < 55) or (age >= 34 and ovr < 48 and played < 20) or (age >= 38 and random.random() < 0.35)
+            if p.get("extension") and age < 41:
+                retire = False      # 다년 계약을 막 맺은 선수는 계약을 앞두고 은퇴하지 않는다
             if retire and not p.get("is_foreign"):
                 retire_player(game, p, club, "기량 하락·연령에 따른 은퇴")
                 if club == game["team"]: retired_names.append(p["name"])
@@ -2705,7 +3217,7 @@ def start_next_season():
     game["week"] = 0
     game["day_index"] = 0
     game["processed_week_ids"] = []
-    game["schedule"] = build_schedule(game["teams"], game["season"])
+    game["schedule"] = build_schedule(game["teams"], game["season"], long_break=rule_is_active(game, "R-28"))
     game["standings"] = {t:{"W":0,"L":0,"D":0,"RS":0,"RA":0,"streak":"-"} for t in game["teams"]}
     game["game_log"] = []
     game["postponed_games"] = []
@@ -2726,6 +3238,17 @@ def start_next_season():
     active_ids = active_rule_ids(game)
     floor_salary = min_salary(game)
     for team in game["teams"]:
+        for p in game["rosters"][team]:
+            ext = p.get("extension")
+            if ext and int(ext.get("from_season", 0)) == game["season"]:
+                p["salary"] = int(ext["salary"]); p.pop("extension", None)      # 비FA 다년 계약 연봉 적용
+            per = int((p.get("contract") or {}).get("option_per_year", 0) or 0)
+            if per and int((p.get("contract") or {}).get("fa_season", 0)) < game["season"]:
+                st = p.get("stats") or {}
+                hit = int(st.get("PA", 0)) >= 400 or int(st.get("OUTS", 0)) >= 300 or int(st.get("SV", 0)) + int(st.get("HLD", 0)) >= 20
+                if hit:
+                    record_transaction(game, team, "FA 옵션 지급", -per, f"{p['name']} 계약 옵션 달성 (400타석·100이닝·20세이브+홀드 중 하나)", f"{game['season']}-01-04", "선수 연봉")
+    for team in game["teams"]:
         fin = game["finances"][team]
         for p in game["rosters"][team]:
             p["team"] = team
@@ -2733,7 +3256,7 @@ def start_next_season():
             if old_salary < floor_salary:
                 p["salary"] = floor_salary
                 record_transaction(game, team, "최저연봉 보정", 0, f"{p['name']} 최저연봉 {floor_salary:,}만원 적용" + (" (R-17)" if "R-17" in active_ids else ""), f"{game['season']}-01-03", "보정")
-            p["stats"] = {"G":0,"AB":0,"H":0,"HR":0,"RBI":0,"W":0,"IP":0.0,"ER":0,"SO":0}
+            p["stats"] = new_stats()
             p["fatigue"] = max(0, p.get("fatigue", 0) - 15)
             p["age"] = p.get("age", 25) + 1
             p["seasons_registered"] = p.get("seasons_registered", 0) + (1 if p.get("status") == "1군" else 0)
@@ -2782,10 +3305,55 @@ def trade_value(game, player, for_team=None):
         if rank<=3 and ovr>=70: value += 3        # 우승 도전 구단은 즉시 전력 선호
     return round(value,1)
 
+TRADE_MAX_PER_SIDE = 4
+# 다:다 트레이드에서 받는 선수의 가치 반영 비율(가치 높은 순). 1군 자리는 한정돼 있어서
+# 평범한 선수 여럿을 묶어도 스타 1명의 가치가 되지 않는다. 내주는 선수는 전부 손실로 본다.
+TRADE_DEPTH_WEIGHTS = (1.0, 0.6, 0.4, 0.25)
+# 대체 선수 수준의 거래 가치. 선수의 가치는 이 수준을 넘는 만큼만 센다(퓨처스에서 바로 올릴 수 있는 선수는 거의 가치가 없다).
+# 1:1에서는 양쪽에서 같이 빠지므로 판정이 이전과 같다.
+TRADE_REPLACEMENT_VALUE = 45
+
+def trade_package_value(game, players, club, depth_discount):
+    values = sorted((max(0.0, trade_value(game, p, club) - TRADE_REPLACEMENT_VALUE) for p in players), reverse=True)
+    if not depth_discount:
+        return sum(values)
+    return sum(v * TRADE_DEPTH_WEIGHTS[min(i, len(TRADE_DEPTH_WEIGHTS) - 1)] for i, v in enumerate(values))
+
+def ai_trade_spares(game, club, exclude_ids=()):
+    """AI 구단이 자리를 비우려고 방출할 수 있는 선수: 퓨처스, 국내, 올해 지명 신인 제외, 거래 가치 낮은 순."""
+    return sorted([p for p in game["rosters"].get(club, []) if p.get("status") == "퓨처스" and not p.get("is_foreign")
+                   and p.get("draft_season") != game.get("season") and p.get("id") not in exclude_ids],
+                  key=lambda p: trade_value(game, p, club))
+
+def trade_with_ai_room(game, offer, club):
+    """트레이드를 실행하되, 상대 AI 구단(club)의 정원이 모자라면 퓨처스 선수를 방출해 자리를 만든다.
+    방출 후보를 먼저 선수단에서 빼 두고 거래가 성사될 때만 방출을 확정한다. 실패하면 그대로 되돌린다."""
+    giving_to_club = offer["give_player_ids"] if offer["to_team"] == club else offer["want_player_ids"]
+    taking_from_club = offer["want_player_ids"] if offer["to_team"] == club else offer["give_player_ids"]
+    needed = len(game["rosters"].get(club, [])) + len(giving_to_club) - len(taking_from_club) - roster_total_limit(game)
+    spares = ai_trade_spares(game, club, taking_from_club)[:max(0, needed)]
+    if needed > 0 and len(spares) < needed:
+        return False, f"{club} 소속선수 정원({roster_total_limit(game)}명)을 넘어 거래를 취소했습니다."
+    for p in spares:
+        game["rosters"][club].remove(p)
+    ok, message = trade_players(game, offer)
+    if not ok:
+        game["rosters"][club].extend(spares)
+        return ok, message
+    for p in spares:
+        send_to_waiver_pool(game, p, club, "트레이드 인원 정리 방출")
+    if spares:
+        recalc_payroll(game, club)
+        names = ", ".join(p["name"] for p in spares)
+        game.setdefault("reports", []).insert(0, f"{club} 선수단 정리: 트레이드로 받을 자리를 만들려고 {names} 선수를 방출했습니다.")
+        message += f" ({club}는 자리를 만들려고 {names} 선수를 방출했습니다.)"
+    return ok, message
+
 def ai_trade_response(game, rival, give_ours, get_theirs):
-    """상대 AI 구단의 판정: 받는 가치 vs 주는 가치 + 전략·리스크. 수락 / 역제안 / 거절."""
-    incoming=sum(trade_value(game,p,rival) for p in give_ours)
-    outgoing=sum(trade_value(game,p,rival) for p in get_theirs)
+    """상대 AI 구단의 판정: 받는 가치 vs 주는 가치 + 전략·리스크. 수락 / 역제안 / 거절.
+    1:1이면 이전과 같다. 여러 명을 받을 때는 2번째 선수부터 가치를 할인한다(TRADE_DEPTH_WEIGHTS)."""
+    incoming=trade_package_value(game, give_ours, rival, depth_discount=True)
+    outgoing=trade_package_value(game, get_theirs, rival, depth_discount=False)
     diff=incoming-outgoing
     if diff >= -2:
         return "accept", diff
@@ -2798,7 +3366,12 @@ def ai_trade_response(game, rival, give_ours, get_theirs):
 TRADE_PHASES = ("정규시즌", "포스트시즌 종료", "FA 시장", "스토브리그 종료")
 
 def trade_window_open(game):
-    return game.get("phase", "정규시즌") in TRADE_PHASES and game.get("game_status") != "종료"
+    if game.get("phase", "정규시즌") not in TRADE_PHASES or game.get("game_status") == "종료":
+        return False
+    if game.get("phase", "정규시즌") == "정규시즌" and rule_is_active(game, "R-19"):
+        d = current_game_date(game)
+        return (d.month, d.day) <= (7, 31)     # R-19: 정규시즌 트레이드는 7월 31일까지
+    return True
 
 def trade_closed_redirect():
     flash("현재 단계에서는 트레이드를 할 수 없습니다. 포스트시즌이 끝난 뒤 다시 시도하세요.", "error")
@@ -2846,7 +3419,51 @@ def trade_room():
     eligible_ours = [p for p in game["rosters"][team] if p["status"] == "1군" and not p.get("injury")]
     for p in eligible_ours: p["trade_value"] = trade_value(game, p)
     return render_template("trade_room.html", game=game, team=team, rivals=rivals,
-        eligible_ours=eligible_ours, roster_lookup={t:game["rosters"][t] for t in rivals})
+        eligible_ours=eligible_ours, roster_lookup={t:game["rosters"][t] for t in rivals},
+        rival_info=trade_scouting(game, team, rivals), player_brief=trade_player_briefs(game))
+
+def trade_rival_strategy(rank):
+    """trade_room_activity의 AI 단장 메시지와 같은 기준."""
+    return "리빌딩 · 젊은 선수 선호" if rank >= 8 else "우승 도전 · 즉시 전력 선호" if rank <= 3 else "중위권 · 포지션 보강"
+
+def trade_scouting(game, team, rivals):
+    """트레이드 화면용 상대 구단 정보: 순위·전적·전략과, 트레이드할 수 있는 1군 선수(부상 제외)의 공개 정보.
+    잠재력과 거래 가치(상대 AI가 판단에 쓰는 값)는 숨긴다. 우리 팀 같은 자리 주전과의 OVR 차이를 함께 보여 준다."""
+    ranking = league_ranking(game)
+    baselines = {}
+    info = {}
+    for rival in rivals:
+        rank = ranking.index(rival) + 1
+        st = game["standings"].get(rival, {})
+        rows = []
+        for p in game["rosters"][rival]:
+            if p.get("status") != "1군" or p.get("injury"):
+                continue
+            pos = p.get("position")
+            if pos not in baselines:
+                baselines[pos] = position_baseline(game, team, pos)
+            base, label = baselines[pos]
+            stt = p.get("stats", {})
+            ip = float(stt.get("IP", 0) or 0); ab = int(stt.get("AB", 0) or 0)
+            rows.append({"id": p["id"], "name": p["name"], "position": pos, "age": p.get("age"), "ovr": int(p.get("ovr", 0)),
+                         "skills": p.get("skills", {}), "salary": int(p.get("salary", 0)), "years": player_contract_years(p),
+                         "foreign": p.get("foreign_type") if p.get("is_foreign") else None,
+                         "injuries": len(p.get("injury_history", [])), "pitcher": pos in ("SP", "RP", "CP"),
+                         "G": stt.get("G", 0), "W": stt.get("W", 0), "IP": ip, "SO": stt.get("SO", 0),
+                         "ERA": round(stt.get("ER", 0) * 9 / ip, 2) if ip else None,
+                         "AVG": round(stt.get("H", 0) / ab, 3) if ab else None, "HR": stt.get("HR", 0), "RBI": stt.get("RBI", 0),
+                         "vs_ours": (int(p.get("ovr", 0)) - base) if base is not None else None, "vs_label": label})
+        rows.sort(key=lambda r: r["ovr"], reverse=True)
+        info[rival] = {"rank": rank, "W": st.get("W", 0), "L": st.get("L", 0), "D": st.get("D", 0),
+                       "strength": round(club_strength_now(game, rival), 1), "strategy": trade_rival_strategy(rank),
+                       "foreign": foreign_slot_counts(game, rival), "pitchers": [r for r in rows if r["pitcher"]],
+                       "hitters": [r for r in rows if not r["pitcher"]]}
+    return info
+
+def trade_player_briefs(game):
+    """단톡 대화에 나오는 선수 이름 옆에 붙일 한 줄 정보 (현재 소속 기준)."""
+    return {p["id"]: f"{p.get('position')} · {p.get('age')}세 · OVR {p.get('ovr')}" + (" · 부상" if p.get("injury") else "")
+            for roster in game["rosters"].values() for p in roster}
 
 @app.route("/trade/propose", methods=["POST"])
 def propose_trade():
@@ -2854,24 +3471,38 @@ def propose_trade():
     if not game: return redirect(url_for("start_game"))
     team = game["team"]
     rival = request.form.get("rival")
-    our_id = request.form.get("our_player")
-    their_id = request.form.get("their_player")
-    ours = find_player(game, team, our_id)
-    theirs = find_player(game, rival, their_id) if rival in game["teams"] else None
-    if rival == team or not ours or not theirs or ours.get("status") != "1군" or theirs.get("status") != "1군":
-        flash("트레이드 대상 구단과 1군 선수를 올바르게 선택해 주세요.", "error")
+    our_ids = list(dict.fromkeys(x for x in request.form.getlist("our_player") if x))
+    their_ids = list(dict.fromkeys(x for x in request.form.getlist("their_player") if x))
+    valid_rival = rival in game["teams"] and rival != team
+    ours_list = [find_player(game, team, pid) for pid in our_ids]
+    theirs_list = [find_player(game, rival, pid) for pid in their_ids] if valid_rival else []
+    if not valid_rival or not ours_list or not theirs_list or any(p is None or p.get("status") != "1군" or p.get("injury") for p in ours_list + theirs_list):
+        flash("상대 구단과, 양쪽에서 부상이 없는 1군 선수를 1명 이상 선택해 주세요.", "error")
+        return redirect(url_for("trade_room"))
+    if len(ours_list) > TRADE_MAX_PER_SIDE or len(theirs_list) > TRADE_MAX_PER_SIDE:
+        flash(f"한 번의 트레이드에서 한쪽은 최대 {TRADE_MAX_PER_SIDE}명까지 주고받을 수 있습니다.", "error")
         return redirect(url_for("trade_room"))
     if not trade_window_open(game):
         return trade_closed_redirect()
+    limit = roster_total_limit(game)
+    if len(game["rosters"][team]) - len(ours_list) + len(theirs_list) > limit:
+        flash(f"트레이드 후 우리 소속선수가 정원 {limit}명을 넘습니다. 받는 선수를 줄이거나 먼저 선수단을 정리하세요.", "error")
+        return redirect(url_for("trade_room"))
+    rival_room = limit - (len(game["rosters"][rival]) + len(ours_list) - len(theirs_list))   # 거래 후 상대 구단의 남는 정원
+    rival_spares = len(ai_trade_spares(game, rival, their_ids))   # 정원이 모자라면 상대 구단이 방출해 비울 수 있는 인원
+    our_names = ", ".join(p["name"] for p in ours_list); their_names = ", ".join(p["name"] for p in theirs_list)
     offer = {"id":game["next_trade_id"], "from_team":team, "to_team":rival,
-        "give_player_ids":[ours["id"]], "want_player_ids":[theirs["id"]],
-        "give_player_names":[ours["name"]], "want_player_names":[theirs["name"]], "status":"pending",
+        "give_player_ids":[p["id"] for p in ours_list], "want_player_ids":[p["id"] for p in theirs_list],
+        "give_player_names":[p["name"] for p in ours_list], "want_player_names":[p["name"] for p in theirs_list], "status":"pending",
         "kind":"outgoing", "created_week":game.get("week",0), "season":game["season"], "thread":[]}
     game["next_trade_id"] += 1
-    add_trade_message(offer, team + " 단장", f"{ours['name']} 선수와 {theirs['name']} 선수의 1:1 트레이드를 제안합니다.")
-    decision, diff = ai_trade_response(game, rival, [ours], [theirs])
-    if decision == "accept":
-        success, message = trade_players(game, offer)
+    add_trade_message(offer, team + " 단장", f"{our_names} 선수와 {their_names} 선수의 {len(ours_list)}:{len(theirs_list)} 트레이드를 제안합니다.")
+    decision, diff = ai_trade_response(game, rival, ours_list, theirs_list) if rival_room + rival_spares >= 0 else ("full", 0)
+    if decision == "full":
+        offer["status"] = "rejected"
+        add_trade_message(offer, rival + " 단장", f"저희 소속선수 정원({limit}명)이 차 있어서 받는 선수가 더 많은 거래는 할 수 없습니다. 인원을 맞춰 다시 제안해 주세요.")
+    elif decision == "accept":
+        success, message = trade_with_ai_room(game, offer, rival)
         if success:
             offer["status"] = "accepted"
             add_trade_message(offer, rival + " 단장", f"제안을 수락합니다. {message}")
@@ -2881,13 +3512,14 @@ def propose_trade():
     elif decision == "counter":
         # 역제안: 가치 격차를 메울 우리 쪽 추가 선수(퓨처스 유망주)를 요구한다 (규칙서 9.2 복잡한 거래는 역제안 허용)
         need = abs(diff)
-        extras = sorted([p for p in game["rosters"][team] if p["status"]=="퓨처스" and not p.get("injury") and p["id"] != ours["id"]], key=lambda p: abs(trade_value(game,p,rival)-need))
-        if extras:
+        weight = TRADE_DEPTH_WEIGHTS[min(len(ours_list), len(TRADE_DEPTH_WEIGHTS) - 1)]
+        extras = sorted([p for p in game["rosters"][team] if p["status"]=="퓨처스" and not p.get("injury") and p["id"] not in our_ids], key=lambda p: abs(max(0.0, trade_value(game,p,rival)-TRADE_REPLACEMENT_VALUE)*weight-need))
+        if extras and rival_room + rival_spares >= 1:   # 추가 선수를 받을 정원(방출로 비울 수 있는 자리 포함)이 있을 때만 역제안한다
             extra = extras[0]
             offer["status"] = "counter"
-            offer["counter_want_ids"] = [ours["id"], extra["id"]]
-            offer["counter_want_names"] = [ours["name"], extra["name"]]
-            add_trade_message(offer, rival + " 단장", f"가치 차이가 있습니다. {ours['name']} 선수에 더해 퓨처스 {extra['name']} 선수를 포함해 주시면 {theirs['name']} 선수를 보내겠습니다.")
+            offer["counter_want_ids"] = [p["id"] for p in ours_list] + [extra["id"]]
+            offer["counter_want_names"] = [p["name"] for p in ours_list] + [extra["name"]]
+            add_trade_message(offer, rival + " 단장", f"가치 차이가 있습니다. {our_names} 선수에 더해 퓨처스 {extra['name']} 선수를 포함해 주시면 {their_names} 선수를 보내겠습니다.")
         else:
             offer["status"] = "rejected"
             add_trade_message(offer, rival + " 단장", "선수 가치 차이가 있어 이번 제안은 받기 어렵겠습니다. 다른 조건을 검토해 주세요.")
@@ -2915,7 +3547,7 @@ def respond_trade(trade_id):
             # 역제안 구조: 우리(from_team)가 counter_want 선수들을 주고 원래 요청한 상대 선수를 받는다.
             offer["give_player_ids"] = list(offer.get("counter_want_ids", offer["give_player_ids"]))
             offer["give_player_names"] = list(offer.get("counter_want_names", offer["give_player_names"]))
-            ok, message = trade_players(game, offer)
+            ok, message = trade_with_ai_room(game, offer, offer["to_team"])
             offer["status"] = "accepted" if ok else "rejected"
             add_trade_message(offer, game["team"] + " 단장", "역제안을 수락합니다." if ok else message)
             flash(message, "success" if ok else "error")
@@ -2941,6 +3573,54 @@ def respond_trade(trade_id):
     return redirect(url_for("trade_room"))
 
 # 실제 한국 프로야구에서 활동한 감독·코치·프런트 인물 이름을 후보 데이터로 사용합니다.
+# ---- 코칭스태프 인물·시너지 (v0.43) — 인물 데이터는 staff_data.py (게임용, 검증 필요) ----
+from staff_data import STAFF_PEOPLE, STAFF_PEOPLE_BY_NAME, SYNERGY_HOMETOWN, SYNERGY_MANAGER_LINK, SYNERGY_GROUP_MIN
+
+def used_staff_names(game):
+    return {s.get("name") for s in game.get("staff", {}).values()} | {s.get("name") for s in game.get("staff_pool", [])}
+
+def pick_staff_person(game, role, extra_used=()):
+    """보직 적성이 맞고 아직 쓰이지 않은 인물을 고른다. 같은 사람이 우리 구단 스태프와 영입 후보에 동시에 나오지 않는다."""
+    used = used_staff_names(game) | set(extra_used)
+    fits = [p for p in STAFF_PEOPLE if role in p["roles"] and p["name"] not in used]
+    if not fits:
+        fits = [p for p in STAFF_PEOPLE if p["name"] not in used]
+    if fits:
+        return random.choice(fits)["name"]
+    return make_fictional_name("staff", random.randint(1000, 9999), len(used))
+
+def staff_clubs(person):
+    return list((STAFF_PEOPLE_BY_NAME.get(person.get("name")) or {}).get("clubs", []))
+
+def staff_synergy(game, team=None):
+    """사용자 구단 스태프 시너지.
+    - 친정: 스태프의 인연 구단이 우리 구단이면 그 사람의 전문성 +3
+    - 감독과의 인연: 감독과 같은 인연 구단이 있는 스태프 +2
+    - 사단: 같은 구단 인연 스태프가 3명 이상이면 팀 사기·선수 성장에 작은 보너스
+    반환: {"bonus": {보직: 점수}, "badges": {보직: [설명]}, "groups": [(구단, [이름])], "hometown": [이름], "morale": 정수, "growth": 실수}"""
+    team = team or game.get("team")
+    staff = game.get("staff", {})
+    bonus, badges = {}, {}
+    manager = staff.get("감독")
+    mgr_clubs = set(staff_clubs(manager)) if manager else set()
+    by_club = {}
+    hometown = []
+    for role, s in staff.items():
+        clubs = staff_clubs(s)
+        b = 0; tags = []
+        if team in clubs:
+            b += SYNERGY_HOMETOWN; tags.append(f"친정({team.split(' ')[0]}) +{SYNERGY_HOMETOWN}"); hometown.append(s["name"])
+        if role != "감독" and mgr_clubs and mgr_clubs & set(clubs):
+            shared = sorted(mgr_clubs & set(clubs))[0]
+            b += SYNERGY_MANAGER_LINK; tags.append(f"감독과 {shared.split(' ')[0]} 인연 +{SYNERGY_MANAGER_LINK}")
+        for c in clubs: by_club.setdefault(c, []).append(s["name"])
+        bonus[role] = b; badges[role] = tags
+    groups = sorted([(c, names) for c, names in by_club.items() if len(names) >= SYNERGY_GROUP_MIN], key=lambda x: -len(x[1]))
+    morale = sum(1 + (len(n) - SYNERGY_GROUP_MIN) for _, n in groups)
+    growth = min(0.06, 0.02 * len(groups) + (0.01 if len(hometown) >= 2 else 0))
+    return {"bonus": bonus, "badges": badges, "groups": groups, "hometown": hometown, "morale": morale, "growth": growth}
+
+
 # 현 소속 및 직책을 보증하는 공식 실시간 인명부가 아니라, 게임 내 실명 후보 풀입니다.
 REAL_STAFF_BY_ROLE = {
  "감독": ["염경엽","김경문","이범호","이강철","박진만","김태형","이숭용","이승엽","강인권","홍원기","류지현","김원형"],
@@ -2982,7 +3662,7 @@ def make_staff_candidate(game, role=None):
     true_skills = {"전문성":skill,"리더십":random.randint(40,90),"협업":random.randint(40,90)}
     # 기본 평가(무료)는 오차가 크고, 정밀 평가 후 오차가 줄어든다 (규칙서 11.3).
     est = {k: max(20, min(99, v + random.randint(-12, 12))) for k, v in true_skills.items()}
-    return {"id":uuid.uuid4().hex[:12], "role":role, "name":random.choice(REAL_STAFF_BY_ROLE.get(role, ["김용희","김민호","정경배","조인성"])),
+    return {"id":uuid.uuid4().hex[:12], "role":role, "name":pick_staff_person(game, role) if game else pick_staff_person({}, role),
             "grade":staff_grade(est["전문성"]), "skills":true_skills, "estimated":est, "evaluated":False,
             "salary":staff_market_salary(skill, role), "contract_years":random.randint(1,3), "age":random.randint(32,62), "health":random.randint(70,100), "career_seasons":random.randint(1,25), "status":"영입 후보"}
 
@@ -3030,19 +3710,29 @@ def staff_page():
     game=require_game()
     if not game: return redirect(url_for("start_game"))
     staff=list(game.get("staff", {}).values())
-    real_names={name for names in REAL_STAFF_BY_ROLE.values() for name in names}
+    pool=ensure_staff_pool(game)
+    # 구버전 세이브: 같은 이름이 여러 보직·후보에 겹쳐 있으면 인물 데이터에서 다른 사람으로 바꾼다
+    seen=set()
+    for item in staff + pool:
+        if item.get("name") in seen or item.get("name") not in STAFF_PEOPLE_BY_NAME:
+            item["name"] = pick_staff_person(game, item.get("role"), extra_used=seen)
+        seen.add(item["name"])
     for item in staff:
         item["skill"] = item.get("skills", {}).get("전문성", 50)
         item["grade"] = staff_grade(item["skill"])
-        if item.get("name") not in real_names:
-            item["name"] = random.choice(REAL_STAFF_BY_ROLE.get(item.get("role"), ["김용희","김민호","정경배","조인성"]))
-    pool=ensure_staff_pool(game)
-    for candidate in pool:
-        if candidate.get("name") not in real_names:
-            candidate["name"] = random.choice(REAL_STAFF_BY_ROLE.get(candidate.get("role"), ["김용희","김민호","정경배","조인성"]))
+    syn = staff_synergy(game)
+    clubs = {s["name"]: [c.split(" ")[0] for c in staff_clubs(s)] for s in staff + pool}     # 화면 표시용 짧은 구단명
+    mgr_clubs = set(staff_clubs(game.get("staff", {}).get("감독") or {}))
+    hints = {}
+    for c in pool:
+        h = []
+        if game["team"] in staff_clubs(c): h.append("친정 인연")
+        if c.get("role") != "감독" and mgr_clubs & set(staff_clubs(c)): h.append("감독과 인연")
+        hints[c["id"]] = h
     vacancies=[r for r in STAFF_ROLES if r not in game.get("staff", {})]
     save_game(game)
-    return render_template("staff_game.html",game=game,team=game["team"],staff=staff,staff_pool=pool,vacancies=vacancies,eval_cost=STAFF_EVAL_COST,roles=STAFF_ROLES)
+    return render_template("staff_game.html",game=game,team=game["team"],staff=staff,staff_pool=pool,vacancies=vacancies,eval_cost=STAFF_EVAL_COST,roles=STAFF_ROLES,
+                           syn=syn, clubs=clubs, hints=hints)
 
 STAFF_EVAL_COST = 500  # 정밀 평가 비용(만원), 게임 기본안
 
@@ -3190,7 +3880,7 @@ def make_draft_prospect(game, i):
             "salary": min_salary(game), "status": "신인 드래프트", "condition": random.randint(70, 100), "fatigue": 0,
             "injury": None, "injury_days": 0, "rehab_score": 0, "morale": random.randint(55, 85), "contract_years": 3,
             "contract": {"years": None, "salary_by_year": [], "guaranteed": True, "bonuses": [], "team_option": False, "player_option": False},
-            "stats": {"G":0,"AB":0,"H":0,"HR":0,"RBI":0,"W":0,"IP":0.0,"ER":0,"SO":0}}
+            "stats": new_stats()}
 
 def draft_scout_detail(p, estimate, pot_estimate, error):
     """신인 후보 평가서. 모든 수치는 우리 스카우트의 추정치(오차 포함)이고 실제 값이 아니다."""
@@ -3309,6 +3999,8 @@ def draft_assign(game, draft, p, club, round_no, idx):
     pick_in_round=idx%max(1,len(draft.get("order") or [1]))+1
     # 계약금(만원): 1라운드는 전체 1순위 30,000에서 순번마다 1,000씩 감소, 2~5라운드는 표, 6라운드 이후 2,500
     signing_bonus=max(20000,30000-(pick_in_round-1)*1000) if round_no==1 else DRAFT_SIGNING_BONUS.get(round_no,2500)
+    if rule_is_active(game, "R-22"):
+        signing_bonus = min(20000, int(signing_bonus * 0.8))
     p["signing_bonus"]=signing_bonus
     roster.append(p)
     recalc_payroll(game, club)
@@ -3359,22 +4051,33 @@ def auto_draft_until_user(game):
 DRAFT_PHASES = ("시즌 종료", "포스트시즌 종료", "FA 시장", "스토브리그 종료")
 
 def draft_window_open(game):
-    """드래프트 화면과 지명·포기·후보 제외 POST가 같은 기준을 쓴다.
-    시즌 중에 POST가 들어오면 ensure_draft()가 시즌 도중 순위로 드래프트를 만들고 AI 구단이 바로 지명해 버린다."""
-    return regular_season_complete(game) or game.get("phase") in DRAFT_PHASES
+    """드래프트 화면과 지명·포기·후보 제외 POST가 같은 기준을 쓴다: 시즌 후 진행의 '신인 드래프트' 단계에서만.
+    (시즌 중에 POST가 들어오면 ensure_draft()가 시즌 도중 순위로 드래프트를 만들고 AI 구단이 바로 지명해 버린다.)"""
+    return offseason_step_key(game) == "draft"
+
+def draft_finish_check(game, draft):
+    if draft.get("complete"):
+        mine = sum(1 for x in draft.get("picks", []) if x.get("team") == game["team"] and x.get("player") != "지명권 포기")
+        offseason_complete(game, "draft", f"우리 구단 {mine}명 지명")
 
 def draft_closed_redirect():
-    flash("신인 드래프트는 정규시즌 종료 후에 진행할 수 있습니다.", "error")
-    return redirect(url_for("schedule_page"))
+    flash("신인 드래프트는 시즌 후 진행의 '신인 드래프트' 단계에서 진행합니다.", "error")
+    return redirect(url_for("offseason_hub"))
 
 @app.route("/draft")
 def draft_page():
     game=require_game()
     if not game: return redirect(url_for("start_game"))
-    if not draft_window_open(game):
-        flash("신인 드래프트는 정규시즌 종료 후에 진행할 수 있습니다.","error")
+    if not draft_window_open(game) and offseason_step_key(game) is None:
+        flash("신인 드래프트는 정규시즌이 끝난 뒤 시즌 후 진행 순서에 따라 열립니다.","error")
         return redirect(url_for("schedule_page"))
-    draft=ensure_draft(game); draft=auto_draft_until_user(game); save_game(game)
+    if draft_window_open(game):
+        draft=ensure_draft(game); draft=auto_draft_until_user(game); draft_finish_check(game, draft); save_game(game)
+    else:
+        draft=game.get("draft_state")
+        if not draft or draft.get("season") != game["season"] or not draft.get("order"):
+            flash("신인 드래프트는 시즌 후 진행의 '신인 드래프트' 단계에서 열립니다.","info")
+            return redirect(url_for("offseason_hub"))
     rounds=int(draft.get("rounds",11))
     young={}
     for x in game["rosters"][game["team"]]:
@@ -3400,11 +4103,11 @@ def draft_pick(player_id):
         round_no=idx//len(order)+1
         if not draft_assign(game, draft, p, game["team"], round_no, idx):
             flash(f"소속선수 {roster_total_limit(game)}명 정원이 가득 차서 지명할 수 없습니다. 신인을 지명하려면 '시즌 후 선수단 정리' 화면에서 방출할 선수를 먼저 결정하세요. 자동으로 방출되는 선수는 없습니다.","error")
-            return redirect(url_for("release_review_page"))
+            return redirect(url_for("roster_page"))
         draft["pick_index"]+=1
         if draft["pick_index"]>=len(order)*rounds or not pool: draft["complete"]=True
         game.setdefault("reports",[]).insert(0,f"신인 드래프트 {round_no}라운드 지명: {p['name']} ({p.get('origin','')}, {p['position']}) · 스카우트 예상 OVR {p.get('scout_estimate',p['ovr'])} · 계약금 {p.get('signing_bonus',0):,}만원 · {rule_data(game['season'],'rookie_contract_years')}년 신인 계약")
-        auto_draft_until_user(game)
+        auto_draft_until_user(game); draft_finish_check(game, draft)
         save_game(game); flash(f"{p['name']} 선수를 지명했습니다.","success")
     return redirect(url_for("draft_page"))
 
@@ -3423,7 +4126,7 @@ def draft_pass():
         draft["picks"].append({"round":round_no,"pick":idx+1,"team":game["team"],"player":"지명권 포기","ovr":"-"})
         draft["pick_index"]+=1
         if draft["pick_index"]>=len(order)*rounds: draft["complete"]=True
-        auto_draft_until_user(game); save_game(game); flash(f"{round_no}라운드 지명권을 포기했습니다.","info")
+        auto_draft_until_user(game); draft_finish_check(game, draft); save_game(game); flash(f"{round_no}라운드 지명권을 포기했습니다.","info")
     return redirect(url_for("draft_page"))
 
 @app.route("/draft/remove/<player_id>", methods=["POST"])
@@ -3554,7 +4257,7 @@ def ensure_foreign_market(game):
                 "scout_confidence":max(35, min(95, round((expertise*0.6 + leadership*0.2 + collaboration*0.2)))),
                 "skills":{k: max(20, min(99, ovr + random.randint(-8, 8))) for k in skill_names},
                 "seasons_registered":0, "injury":None, "injury_days":0, "rehab_score":0, "fatigue":random.randint(0,15), "condition":random.randint(70,100), "morale":70,
-                "stats":{"G":0,"AB":0,"H":0,"HR":0,"RBI":0,"W":0,"IP":0.0,"ER":0,"SO":0}}
+                "stats":new_stats()}
             player["scout_report"] = f"스카우트 예상 OVR {max(40, estimate-5)}~{min(95, estimate+5)}"
             player["scout_detail"] = foreign_scout_detail(game, player, expertise, leadership, estimate)
             new_pool.append(player)
@@ -3705,6 +4408,7 @@ def ai_retain_foreigners(game):
             if keep:
                 p["salary_usd"] = int(round(foreign_usd(p) * 1.1)); p["salary"] = p["salary_usd"] * USD_10K_TO_GAME
                 p["contract_years"] = 1; p["foreign_contract_season"] = season
+                p["foreign_seasons"] = int(p.get("foreign_seasons", 1)) + 1
                 p["contract"] = {"years": 1, "salary_by_year": [p["salary"]], "guaranteed": True, "bonuses": [], "team_option": False, "player_option": False}
                 game.setdefault("foreign_news", []).insert(0, {"season": season, "team": club, "player": p["name"], "position": p["position"], "type": p.get("foreign_type"), "usd": p["salary_usd"], "note": "재계약"})
                 if user: renewed.append(f"{p['name']}({p['salary_usd']}만 달러)")
@@ -3720,9 +4424,18 @@ def ai_retain_foreigners(game):
 
 def foreign_slot_counts(game, club):
     roster=game.get("rosters",{}).get(club,[])
-    return sum(1 for x in roster if x.get("is_foreign") and x.get("foreign_type") != "아시아"), sum(1 for x in roster if x.get("is_foreign") and x.get("foreign_type") == "아시아")
+    general = sum(1 for x in roster if x.get("is_foreign") and x.get("foreign_type") != "아시아")
+    asia = sum(1 for x in roster if x.get("is_foreign") and x.get("foreign_type") == "아시아")
+    # R-01: 같은 구단에서 5시즌 이상 뛴 외국인 1명은 보유 한도 계산에서 뺀다
+    if rule_is_active(game, "R-01") and any(x.get("is_foreign") and int(x.get("foreign_seasons", 0)) >= 5 for x in roster):
+        if general and any(x.get("is_foreign") and x.get("foreign_type") != "아시아" and int(x.get("foreign_seasons", 0)) >= 5 for x in roster): general -= 1
+        elif asia: asia -= 1
+    return general, asia
 
 FOREIGN_REPLACEMENTS_PER_SEASON = 2  # 시즌 중 일반 외국인 교체 허용 횟수 (게임 기본안, 검증 필요)
+
+def foreign_replacements_max(game):
+    return FOREIGN_REPLACEMENTS_PER_SEASON + (1 if rule_is_active(game, "R-24") else 0)
 
 @app.route("/foreign")
 def foreign_page():
@@ -3734,7 +4447,7 @@ def foreign_page():
     roster=[x for x in game.get("rosters",{}).get(game["team"],[]) if x.get("is_foreign")]
     used=int(game.get("foreign_replacements_used",{}).get(game["team"],0))
     save_game(game)
-    return render_template("foreign_game.html",game=game,team=game["team"],pool=pool,general_count=general,asian_count=asian,general_limit=general_limit,asia_limit=asia_limit,foreign_roster=roster,scout=game.get("staff",{}).get("외국인 스카우트 팀장",{}),roster_total=roster_total_limit(game),replacements_used=used,replacements_max=FOREIGN_REPLACEMENTS_PER_SEASON,
+    return render_template("foreign_game.html",game=game,team=game["team"],pool=pool,general_count=general,asian_count=asian,general_limit=general_limit,asia_limit=asia_limit,foreign_roster=roster,scout=game.get("staff",{}).get("외국인 스카우트 팀장",{}),roster_total=roster_total_limit(game),replacements_used=used,replacements_max=foreign_replacements_max(game),
         fcap=foreign_cap_status(game, game["team"]),usd_rate=USD_10K_TO_GAME,market_open=(game.get("foreign_market_resolved")!=game["season"]),
         news=[n for n in game.get("foreign_news",[]) if n.get("season")==game["season"]],league_foreign={c:[x for x in game["rosters"][c] if x.get("is_foreign")] for c in game["teams"] if c!=game["team"]},asia_used=int(game.get("asia_replacements_used",{}).get(game["team"],0)),asia_max=int(rule_data(game["season"],"asia_replacements")))
 
@@ -3787,8 +4500,8 @@ def foreign_sign(player_id):
             ai_sign_foreign(game, winner["team"], p, winner["usd"], f"{club}와 경쟁해 계약")
             save_game(game)
             flash(f"{p['name']} 선수가 우리 제안 {usd}만 달러를 거절하고 {winner['team']}의 {winner['usd']}만 달러 제안을 선택했습니다. 선수는 금액, 구단 순위, 약간의 운을 합쳐 구단을 고릅니다.","error")
-        elif old and in_season and kind!="아시아" and used >= FOREIGN_REPLACEMENTS_PER_SEASON:
-            flash(f"이번 시즌 일반 외국인 교체 허용 횟수({FOREIGN_REPLACEMENTS_PER_SEASON}회)를 모두 사용했습니다.","error")
+        elif old and in_season and kind!="아시아" and used >= foreign_replacements_max(game):
+            flash(f"이번 시즌 일반 외국인 교체 허용 횟수({foreign_replacements_max(game)}회)를 모두 사용했습니다.","error")
         elif old and in_season and kind=="아시아" and asia_used >= int(rule_data(game["season"],"asia_replacements")):
             flash(f"아시아쿼터 선수 교체는 시즌 중 {rule_data(game['season'],'asia_replacements')}회만 가능합니다.","error")
         else:
@@ -4025,6 +4738,8 @@ def postseason_simulate():
     if (game.get("postseason") or {}).get("season") == game.get("season"):
         flash("이번 시즌 포스트시즌은 이미 완료되었습니다.","info")
         return redirect(url_for("postseason_page"))
+    blocked = offseason_guard(game, "postseason")
+    if blocked: return blocked
     mode=request.form.get("mode","all")
     live=ps_live(game) or ps_start(game)
     stage=live["stage"]; last=None
@@ -4032,30 +4747,79 @@ def postseason_simulate():
         last=ps_play_game(game, live)
         if not ps_live(game): break
         if mode=="game" or (mode=="series" and live["stage"]!=stage): break
+    if not ps_live(game):
+        offseason_complete(game, "postseason", f"한국시리즈 우승: {game['postseason']['champion']}")
     save_game(game)
     if not ps_live(game):
-        flash(f"포스트시즌 종료! 한국시리즈 우승: {game['postseason']['champion']}","success")
-        return redirect(url_for("rules_page") if mode=="all" else url_for("postseason_page"))
+        flash(f"포스트시즌 종료! 한국시리즈 우승: {game['postseason']['champion']}. 다음은 시상식입니다.","success")
+        return redirect(url_for("offseason_hub"))
     flash(f"{last['game']}차전 결과: {last['winner']} 승리 ({last['score_a']}-{last['score_b']})" if mode=="game" else "시리즈를 끝까지 진행했습니다.","success")
     return redirect(url_for("postseason_page"))
+
+def season_stat_rows(game, include_free_agents=True):
+    """기록실·시상식 공통: 선수별 시즌 기록과 비율 기록. FA 시장·자유계약 명단으로 나간 선수도 뛴 구단 소속으로 포함한다."""
+    pool = [(club, p) for club, roster in game.get("rosters", {}).items() for p in roster]
+    if include_free_agents:
+        pool += [(p.get("previous_team") or p.get("former_team") or "무소속", p) for p in game.get("free_agents", []) + waiver_pool(game)]
+    rows, seen = [], set()
+    for club, p in pool:
+        if p["id"] in seen: continue
+        seen.add(p["id"])
+        st = dict(new_stats()); st.update(p.get("stats") or {})
+        pitcher = p.get("position") in PITCHER_POS
+        row = {"id": p["id"], "name": p["name"], "team": club, "position": p.get("position"), "age": p.get("age"), "pitcher": pitcher,
+               # 신인상 자격(KBO 기준 근사): 입단 5년 이내이고 1군 경력이 거의 없는 선수 → 1군 등록 시즌 1 이하, 25세 이하
+               "rookie": int(p.get("seasons_registered", 0)) <= 1 and int(p.get("age", 30)) <= 25 and (bool(p.get("rookie")) or int(p.get("draft_season") or 0) >= game["season"] - 5 or int(p.get("seasons_registered", 0)) == 0),
+               "st": st, "bat": batting_rates(st), "pit": pitching_rates(st), "ovr": p.get("ovr")}
+        rows.append(row)
+    return rows
+
+def qualification(game):
+    """KBO 규정타석(팀 경기 수 × 3.1)·규정이닝(팀 경기 수 × 1.0). 팀마다 치른 경기 수가 다르면 가장 많이 치른 팀 기준."""
+    games = max([team_games_played(game, t) for t in game.get("teams", [])] or [0])
+    return {"games": games, "pa": int(games * 3.1), "outs": games * 3}
+
+def stat_leaders(rows, q, top=5):
+    bat = [r for r in rows if not r["pitcher"]]; pit = [r for r in rows if r["pitcher"]]
+    qb = [r for r in bat if r["bat"]["PA"] >= q["pa"] and q["pa"] > 0]; qp = [r for r in pit if r["pit"]["OUTS"] >= q["outs"] and q["outs"] > 0]
+    def board(title, pool, key, fmt, reverse=True, filt=None):
+        cands = [r for r in pool if (filt(r) if filt else True)]
+        ranked = sorted(cands, key=key, reverse=reverse)[:top]
+        return {"title": title, "rows": [{"name": r["name"], "team": r["team"], "value": fmt(r), "id": r["id"]} for r in ranked]}
+    return [
+        board("타율", qb, lambda r: r["bat"]["AVG"], lambda r: fmt_rate(r["bat"]["AVG"])),
+        board("홈런", bat, lambda r: r["st"]["HR"], lambda r: r["st"]["HR"], filt=lambda r: r["st"]["HR"] > 0),
+        board("타점", bat, lambda r: r["st"]["RBI"], lambda r: r["st"]["RBI"], filt=lambda r: r["st"]["RBI"] > 0),
+        board("득점", bat, lambda r: r["st"]["R"], lambda r: r["st"]["R"], filt=lambda r: r["st"]["R"] > 0),
+        board("안타", bat, lambda r: r["st"]["H"], lambda r: r["st"]["H"], filt=lambda r: r["st"]["H"] > 0),
+        board("도루", bat, lambda r: r["st"]["SB"], lambda r: r["st"]["SB"], filt=lambda r: r["st"]["SB"] > 0),
+        board("출루율", qb, lambda r: r["bat"]["OBP"], lambda r: fmt_rate(r["bat"]["OBP"])),
+        board("장타율", qb, lambda r: r["bat"]["SLG"], lambda r: fmt_rate(r["bat"]["SLG"])),
+        board("평균자책점", qp, lambda r: r["pit"]["ERA"], lambda r: f"{r['pit']['ERA']:.2f}", reverse=False),
+        board("다승", pit, lambda r: r["st"]["W"], lambda r: r["st"]["W"], filt=lambda r: r["st"]["W"] > 0),
+        board("탈삼진", pit, lambda r: r["st"]["SO"], lambda r: r["st"]["SO"], filt=lambda r: r["st"]["SO"] > 0),
+        board("세이브", pit, lambda r: r["st"]["SV"], lambda r: r["st"]["SV"], filt=lambda r: r["st"]["SV"] > 0),
+        board("홀드", pit, lambda r: r["st"]["HLD"], lambda r: r["st"]["HLD"], filt=lambda r: r["st"]["HLD"] > 0),
+        board("승률", pit, lambda r: (r["pit"]["WPCT"] or 0, r["st"]["W"]), lambda r: fmt_rate(r["pit"]["WPCT"]), filt=lambda r: r["st"]["W"] >= 10),
+        board("WHIP", qp, lambda r: r["pit"]["WHIP"], lambda r: f"{r['pit']['WHIP']:.2f}", reverse=False),
+    ]
 
 @app.route("/records")
 def records_page():
     game=require_game()
     if not game: return redirect(url_for("start_game"))
-    players=[]
-    for club, roster in game.get("rosters",{}).items():
-        for p in roster:
-            row=dict(p)
-            row["club_name"]=club
-            stats=row.setdefault("stats",{})
-            row["AVG"]=(stats.get("H",0)/stats.get("AB",0)) if stats.get("AB",0) else 0.0
-            row["ERA"]=(stats.get("ER",0)*9/stats.get("IP",0)) if stats.get("IP",0) else 0.0
-            players.append(row)
-    batters=sorted([p for p in players if p.get("position") not in ("SP","RP","CP")],key=lambda p:(p["stats"].get("H",0),p["stats"].get("HR",0)),reverse=True)[:20]
-    homers=sorted([p for p in players if p.get("position") not in ("SP","RP","CP")],key=lambda p:p["stats"].get("HR",0),reverse=True)[:20]
-    pitchers=sorted([p for p in players if p.get("position") in ("SP","RP","CP")],key=lambda p:p["stats"].get("W",0),reverse=True)[:20]
-    return render_template("records_game.html",game=game,team=game["team"],batters=batters,homers=homers,pitchers=pitchers)
+    rows = season_stat_rows(game)
+    q = qualification(game)
+    show_all = request.args.get("all") == "1"
+    club = request.args.get("team", "")
+    if club and club not in game["teams"]: club = ""
+    def keep(r): return (not club or r["team"] == club)
+    batters = [r for r in rows if not r["pitcher"] and keep(r) and r["bat"]["PA"] > 0 and (show_all or club or r["bat"]["PA"] >= q["pa"])]
+    pitchers = [r for r in rows if r["pitcher"] and keep(r) and r["pit"]["OUTS"] > 0 and (show_all or club or r["pit"]["OUTS"] >= q["outs"])]
+    batters.sort(key=lambda r: r["bat"]["AVG"], reverse=True)
+    pitchers.sort(key=lambda r: (r["pit"]["ERA"] if r["pit"]["ERA"] is not None else 99))
+    return render_template("records_game.html", game=game, team=game["team"], leaders=stat_leaders(rows, q), batters=batters, pitchers=pitchers,
+                           q=q, show_all=show_all, club=club, teams=game["teams"])
 
 
 @app.route("/awards")
@@ -4064,6 +4828,39 @@ def awards_page():
     if not game: return redirect(url_for("start_game"))
     awards=game.setdefault("awards_history",[])
     return render_template("awards_game.html", game=game, team=game["team"], latest=(awards[-1] if awards else None), awards=awards[::-1], season_over=regular_season_complete(game))
+
+def award_score(r, q):
+    """MVP·골든글러브용 시즌 기여 점수 (게임 기본안). 타자는 출루·장타·홈런·도루, 투수는 이닝·자책·승·세이브·홀드·탈삼진."""
+    st = r["st"]
+    if r["pitcher"]:
+        ip = r["pit"]["IP"]
+        if not ip: return 0.0
+        return (4.6 - (r["pit"]["ERA"] or 9)) * ip / 9 * 1.2 + st["W"] * 0.35 + st["SV"] * 0.25 + st["HLD"] * 0.1 + st["SO"] * 0.015
+    pa = r["bat"]["PA"]
+    if not pa: return 0.0
+    return (r["bat"]["OPS"] - 0.700) * pa * 0.06 + st["HR"] * 0.25 + st["SB"] * 0.08 + st["R"] * 0.03 + st["RBI"] * 0.03
+
+def press_vote(cands, voters=30):
+    """기자단 투표: 기록 점수 상위 3명에게 가중 무작위로 표를 나눈다 (규칙서 14)."""
+    ranked = cands[:3]
+    if not ranked: return None, []
+    weights = [0.6, 0.27, 0.13][:len(ranked)]
+    tally = {c["id"]: 0 for c in ranked}
+    for _ in range(voters):
+        tally[random.choices(ranked, weights=weights)[0]["id"]] += 1
+    winner = max(ranked, key=lambda c: tally[c["id"]])
+    return winner, [{"name": c["name"], "team": c["team"], "votes": tally[c["id"]]} for c in ranked]
+
+def award_line(r):
+    st = r["st"]
+    if r["pitcher"]:
+        era = r["pit"]["ERA"]
+        return f"{st['G']}경기 {st['W']}승 {st['L']}패" + (f" {st['SV']}세이브" if st["SV"] else "") + (f" {st['HLD']}홀드" if st["HLD"] else "") + f" · {r['pit']['IP_TEXT']}이닝 · 평균자책점 {era:.2f}" if era is not None else "기록 없음"
+    b = r["bat"]
+    return f"타율 {fmt_rate(b['AVG'])} · {st['HR']}홈런 {st['RBI']}타점 · OPS {fmt_rate(b['OPS'])}" + (f" · {st['SB']}도루" if st["SB"] >= 10 else "")
+
+GOLDEN_GLOVE_SLOTS = [("투수", ("SP", "RP", "CP"), 1), ("포수", ("C",), 1), ("1루수", ("1B",), 1), ("2루수", ("2B",), 1), ("3루수", ("3B",), 1),
+                      ("유격수", ("SS",), 1), ("외야수", ("LF", "CF", "RF"), 3), ("지명타자", ("DH",), 1)]
 
 @app.route("/awards/decide", methods=["POST"])
 def decide_awards():
@@ -4077,39 +4874,39 @@ def decide_awards():
     ps=game.get("postseason") or {}
     if ps.get("season")!=game["season"] or not ps.get("champion"):
         flash("시상식은 포스트시즌이 끝나 우승 구단이 정해진 뒤에 진행할 수 있습니다.","error"); return redirect(url_for("awards_page"))
-    # 후보: 각 구단 선수단 + FA 시장에 나온 선수(시즌을 뛴 구단 소속으로 집계). FA 시장 개막 뒤 시상해도 빠지지 않는다.
-    season_players=[(club,p) for club,roster in game.get("rosters",{}).items() for p in roster]
-    season_players+=[(p.get("previous_team") or p.get("former_team") or "무소속",p) for p in game.get("free_agents",[])]
-    players=[]
-    seen=set()
-    for club, p in season_players:
-        if p["id"] in seen: continue
-        seen.add(p["id"])
-        st=p.setdefault("stats",{}); row={"id":p["id"],"name":p["name"],"team":club,"position":p.get("position",""),"G":st.get("G",0),"AB":st.get("AB",0),"H":st.get("H",0),"HR":st.get("HR",0),"RBI":st.get("RBI",0),"W":st.get("W",0),"IP":st.get("IP",0),"ER":st.get("ER",0),"SO":st.get("SO",0)}
-        row["AVG"]=row["H"]/row["AB"] if row["AB"] else 0; row["ERA"]=row["ER"]*9/row["IP"] if row["IP"] else 99; players.append(row)
-    bat=[p for p in players if p["position"] not in ("SP","RP","CP")]; pit=[p for p in players if p["position"] in ("SP","RP","CP")]
-    def vote(candidates, key, reverse=True, voters=30):
-        """규칙서 14: 기록 기반 후보 선정 후 기자단 투표. 후보 3명에게 가중 무작위 표를 배분한다."""
-        pool=[c for c in candidates if c is not None]
-        if not pool: return None, []
-        ranked=sorted(pool,key=key,reverse=reverse)[:3]
-        weights=[0.55,0.30,0.15][:len(ranked)]
-        tally={c["id"]:0 for c in ranked}
-        for _ in range(voters):
-            pick=random.choices(ranked,weights=weights)[0]; tally[pick["id"]]+=1
-        winner=max(ranked,key=lambda c:tally[c["id"]])
-        return winner, [{"name":c["name"],"team":c["team"],"votes":tally[c["id"]]} for c in ranked]
-    qualified_pit=[p for p in pit if p["IP"]>=60]
-    mvp,mvp_votes=vote(players,lambda p:p["HR"]*2+p["RBI"]+p["H"]*.4+p["W"]*5+p["SO"]*.1)
-    hr,hr_votes=vote(bat,lambda p:p["HR"])
-    hit,hit_votes=vote([p for p in bat if p["AB"]>=200] or bat,lambda p:(p["AVG"],p["H"]))
-    wins,wins_votes=vote(pit,lambda p:p["W"])
-    so,so_votes=vote(pit,lambda p:p["SO"])
-    era,era_votes=vote(qualified_pit or [p for p in pit if p["IP"]>=10],lambda p:p["ERA"],reverse=False)
-    a={"season":game["season"],"mvp":mvp,"homerun":hr,"hitter":hit,"wins":wins,"strikeouts":so,"era":era,"champion":(game.get("postseason") or {}).get("champion"),
-       "votes":{"mvp":mvp_votes,"homerun":hr_votes,"hitter":hit_votes,"wins":wins_votes,"strikeouts":so_votes,"era":era_votes},"voters":30}
-    game["awards_history"].append(a); game.setdefault("reports",[]).insert(0,f"{game['season']}시즌 시상식 완료: MVP {mvp['name'] if mvp else '-'} (기자단 투표)")
-    save_game(game); flash("시즌 시상식을 저장했습니다. (기록 기반 후보 3명 → 기자단 30표 투표)","success"); return redirect(url_for("awards_page"))
+    blocked = offseason_guard(game, "awards")
+    if blocked: return blocked
+    rows = season_stat_rows(game)   # FA 시장에 나온 선수도 시즌을 뛴 구단 소속으로 포함
+    q = qualification(game)
+    for r in rows: r["score"] = award_score(r, q)
+    regulars = [r for r in rows if (r["pitcher"] and (r["pit"]["OUTS"] >= q["outs"] or r["st"]["SV"] >= 20 or r["st"]["HLD"] >= 20)) or (not r["pitcher"] and r["bat"]["PA"] >= q["pa"])]
+    mvp, mvp_votes = press_vote(sorted(regulars or rows, key=lambda r: r["score"], reverse=True))
+    rookies = [r for r in rows if r["rookie"] and (r["bat"]["PA"] >= 150 or r["pit"]["OUTS"] >= 90)]
+    rookie, rookie_votes = press_vote(sorted(rookies, key=lambda r: r["score"], reverse=True))
+    titles = [{"title": b["title"], "name": b["rows"][0]["name"], "team": b["rows"][0]["team"], "value": b["rows"][0]["value"]}
+              for b in stat_leaders(rows, q, top=1) if b["rows"] and b["title"] != "WHIP"]
+    gg = []
+    min_g = max(1, int(q["games"] * 0.5))
+    for label, positions, count in GOLDEN_GLOVE_SLOTS:
+        if label == "투수":
+            pool = [r for r in regulars if r["pitcher"]]
+        else:
+            pool = [r for r in rows if not r["pitcher"] and r["position"] in positions and r["st"]["G"] >= min_g]
+        for r in sorted(pool, key=lambda r: r["score"], reverse=True)[:count]:
+            gg.append({"pos": label, "name": r["name"], "team": r["team"], "line": award_line(r), "id": r["id"]})
+    pack = lambda r: ({"id": r["id"], "name": r["name"], "team": r["team"], "position": r["position"], "line": award_line(r)} if r else None)
+    a = {"season": game["season"], "version": 2, "mvp": pack(mvp), "rookie": pack(rookie), "titles": titles, "golden_glove": gg,
+         "champion": ps.get("champion"), "votes": {"mvp": mvp_votes, "rookie": rookie_votes}, "voters": 30}
+    game["awards_history"].append(a)
+    mine = [x for x in [mvp, rookie] if x and x["team"] == game["team"]] + [x for x in gg if x["team"] == game["team"]]
+    if mine:
+        boost = {x["id"] for x in mine}
+        for p in game["rosters"].get(game["team"], []):
+            if p["id"] in boost: p["morale"] = min(95, int(p.get("morale", 65)) + 5)
+    game.setdefault("reports",[]).insert(0,f"{game['season']}시즌 시상식: MVP {mvp['name'] if mvp else '-'}, 신인상 {rookie['name'] if rookie else '-'}" + (f" · 우리 구단 골든글러브 {sum(1 for x in gg if x['team']==game['team'])}명" if gg else ""))
+    offseason_complete(game, "awards", f"MVP {mvp['name'] if mvp else '-'} · 신인상 {rookie['name'] if rookie else '-'}")
+    save_game(game); flash("시즌 시상식을 마쳤습니다. MVP·신인상은 기자단 투표, 부문별 타이틀은 기록 1위, 골든글러브는 포지션별 시즌 기여 점수로 정했습니다.","success")
+    return redirect(url_for("awards_page"))
 
 @app.route("/settings")
 def settings_page():
@@ -4138,7 +4935,7 @@ def rules_page():
     state = load_state()
     current_event = next((e for e in reversed(state["event_history"]) if e["status"] == "심의 중"), None)
     offseason_phases = {"포스트시즌 종료", "FA 시장", "스토브리그 종료", "시즌 종료"}
-    if game and game.get("game_status") != "종료" and game.get("phase") in offseason_phases and not current_event and state.get("last_event_season") != game.get("season"):
+    if game and game.get("game_status") != "종료" and offseason_step_key(game) == "rules" and not current_event and state.get("last_event_season") != game.get("season"):
         pool = eligible_rules(state)
         # 규칙서 15.2: 오프시즌 개정안 등장 확률 초기값 30% (게임 밸런스용). 등장하지 않은 시즌도 기록해 중복 판정을 막는다.
         rolled = random.random() < float(rule_data(game.get("season", 2027), "rule_event_probability"))
@@ -4179,7 +4976,7 @@ def create_event():
         if game.get("game_status") == "종료":
             flash("종료된 커리어에서는 규정 심의를 할 수 없습니다.", "error")
             return redirect(url_for("rules_page"))
-        if game.get("phase") not in RULE_VOTE_PHASES:
+        if offseason_step_key(game) != "rules":
             flash("규정 개정은 정규시즌이 끝난 오프시즌에만 심의할 수 있습니다.", "error")
             return redirect(url_for("rules_page"))
         game.setdefault("rule_state", STATE_DEFAULT.copy())["season"] = game["season"]
@@ -4229,8 +5026,8 @@ def create_event():
 @app.route("/event/<int:event_id>/vote", methods=["POST"])
 def vote_event(event_id):
     game = get_game()
-    if game and (game.get("game_status") == "종료" or game.get("phase") not in RULE_VOTE_PHASES):
-        flash("규정 투표는 진행 중인 커리어의 오프시즌에만 할 수 있습니다.", "error")
+    if game and (game.get("game_status") == "종료" or offseason_step_key(game) != "rules"):
+        flash("규정 투표는 시즌 후 진행의 '규정 심의' 단계에서 할 수 있습니다.", "error")
         return redirect(url_for("rules_page"))
     state = load_state()
     event = next((e for e in state["event_history"] if e["event_id"] == event_id), None)
@@ -4260,6 +5057,10 @@ def vote_event(event_id):
             state["active_rules"].append(active)
     event["status"] = "심의 완료"
     event["resolved_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+    if game:
+        passed = [x["name"] for x in event["proposals"] if x.get("result") == "통과"]
+        game["rule_state"] = state
+        offseason_complete(game, "rules", ("통과: " + ", ".join(passed)) if passed else "통과 안건 없음")
     save_state(state)
     flash("리그의 규정 심의 결과가 확정되었습니다. 통과 규정은 다음 시즌부터 시행됩니다.", "success")
     return redirect(url_for("rules_page"))
@@ -4319,6 +5120,8 @@ def acknowledge_owner_review():
     if game.get("day_index", 0) < len(game.get("schedule", [])):
         flash("구단주 평가는 정규시즌이 끝난 뒤 기록할 수 있습니다.", "error")
         return redirect(url_for("owner_review"))
+    blocked = offseason_guard(game, "owner")
+    if blocked: return blocked
     review = compute_owner_review(game)   # 점수는 서버에서만 계산한다 (클라이언트 값 무시)
     if not apply_owner_review(game, review):
         flash("이번 시즌 구단주 평가는 이미 기록되었습니다.", "info")
@@ -4326,9 +5129,10 @@ def acknowledge_owner_review():
     if game.get("manager_fired"):
         flash(f"단장 해임으로 커리어가 종료되었습니다. 최종 점수 {game['game_end']['score']['total_score']}/1000점.", "error")
     else:
-        flash("구단주 평가 결과를 커리어 기록에 저장했습니다.", "success")
+        offseason_complete(game, "owner", f"평가 점수 {review['score']}점 · {review['verdict']}")
+        flash("구단주 평가 결과를 커리어 기록에 저장했습니다. 다음은 선수단 정리입니다.", "success")
     save_game(game)
-    return redirect(url_for("owner_review" if game.get("manager_fired") else "office"))
+    return redirect(url_for("owner_review" if game.get("manager_fired") else "offseason_hub"))
 
 @app.route("/career/new-manager", methods=["POST"])
 def appoint_new_manager():

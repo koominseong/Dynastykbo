@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>올스타전 · Dynasty</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>{% include '_nav.html' %}<main class="container">
+<section class="page-head"><p class="eyebrow">ALL-STAR GAME</p><h1>{{ game.season }} 올스타전</h1>
+<p class="muted">드림 올스타(삼성·롯데·두산·SSG·KT)와 나눔 올스타(LG·KIA·한화·NC·키움)의 맞대결입니다.
+{% if asg_day %}올스타 휴식기 {{ asg_day.break_from }} ~ {{ asg_day.break_to }}, 올스타전 {{ asg_day.date }}.{% endif %} 팬 투표와 선수단 투표(전반기 기록·능력·구단 인기)로 포지션별 선수를 뽑습니다. 올스타전 기록은 시즌 기록에 들어가지 않습니다.</p></section>
+{% macro squad(name, rows) %}<div class="leader-card"><h3>{{ name }}</h3><table class="dense"><thead><tr><th>포지션</th><th>선수</th><th>구단</th><th>OVR</th></tr></thead><tbody>{% for r in rows %}<tr class="{{ 'mine' if r.team == team }}"><td>{{ r.position }}</td><td>{{ r.name }}</td><td>{{ r.team.split(' ')[0] }}</td><td class="rt {{ r.ovr|rc }}">{{ r.ovr }}</td></tr>{% endfor %}</tbody></table></div>{% endmacro %}
+{% if current %}
+<section class="panel"><div class="section-head"><h2>경기 결과</h2></div>
+<div class="stats"><div class="stat"><span>드림 올스타</span><strong>{{ current.score['드림 올스타'] }}</strong></div><div class="stat"><span>나눔 올스타</span><strong>{{ current.score['나눔 올스타'] }}</strong></div><div class="stat"><span>MVP</span><strong class="scout-strategy">{{ current.mvp.name if current.mvp else '-' }}</strong><small class="muted">{{ current.mvp.team if current.mvp }} · {{ current.mvp.line if current.mvp }}</small></div><div class="stat"><span>홈런 더비 우승</span><strong class="scout-strategy">{{ current.derby.winner.name if current.derby.winner else '-' }}</strong><small class="muted">{{ current.derby.winner.team if current.derby.winner }}</small></div></div>
+<h3>홈런 더비</h3><p class="muted tiny">예선(10아웃): {% for r in current.derby.prelim %}{{ r.name }} {{ r.hr }}개{% if not loop.last %} · {% endif %}{% endfor %}</p><p class="muted tiny">결승(7아웃): {% for r in current.derby.final %}{{ r.name }} {{ r.hr }}개{% if not loop.last %} · {% endif %}{% endfor %}</p></section>
+<section class="panel"><h2>올스타 명단</h2><div class="award-hero">{% for lg, rows in current.squads.items() %}{{ squad(lg, rows) }}{% endfor %}</div></section>
+{% elif preview %}
+<section class="panel"><h2>중간 집계 (현재 기록 기준 예상 명단)</h2><p class="muted">올스타전 날짜가 되면 이 시점의 기록으로 최종 명단을 정하고 경기를 치릅니다.</p><div class="award-hero">{% for lg, rows in preview.items() %}{{ squad(lg, rows) }}{% endfor %}</div></section>
+{% else %}<section class="panel"><p class="muted">이번 시즌 올스타전 정보가 없습니다.</p></section>{% endif %}
+<section class="panel"><h2>역대 올스타전</h2>{% for h in history %}<p>{{ h.season }} · {{ h.winner or '무승부' }} ({{ h.score['드림 올스타'] }}:{{ h.score['나눔 올스타'] }}) · MVP {{ h.mvp.name if h.mvp else '-' }} · 홈런 더비 {{ h.derby_winner.name if h.derby_winner else '-' }}</p>{% else %}<p class="muted">기록 없음</p>{% endfor %}</section>
+</main></body></html>
