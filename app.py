@@ -1686,7 +1686,7 @@ def inject_globals():
     state = load_state()
     game = get_game()
     off_key = offseason_step_key(game) if game else None
-    out = {"nav_off_step": dict((k, l) for k, l, _, _ in OFFSEASON_STEPS).get(off_key), "current_season": game["season"] if game else state["season"], "active_rule_count": len(state["active_rules"]), "nav_team": game["team"] if game else session.get("team"), "game_phase": game.get("phase", "정규시즌") if game else None}
+    out = {"nav_fa_round": FA_ROUNDS.get(fa_round(game)) if game else None, "nav_off_step": dict((k, l) for k, l, _, _ in OFFSEASON_STEPS).get(off_key), "current_season": game["season"] if game else state["season"], "active_rule_count": len(state["active_rules"]), "nav_team": game["team"] if game else session.get("team"), "game_phase": game.get("phase", "정규시즌") if game else None}
     if game and game.get("team") in game.get("standings", {}):
         # 상단 상태 표시줄: 구단 색, 현재 날짜, 순위·전적, 현금
         team = game["team"]
